@@ -89,6 +89,19 @@ section{margin-top:16px}
 .btn-drink:active{transform:translateY(1px)}
 .btn-drink span{font-weight:500;font-size:12px;opacity:.9;margin-left:4px}
 
+/* ---------- 自定义饮水 / 目标设置 ---------- */
+.water-custom{display:flex;gap:8px;margin-top:10px}
+.water-custom input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fbfcfe;color:var(--ink)}
+.water-custom input:focus{outline:0;border-color:#9cc2fa;background:#fff}
+.water-custom button{flex:0 0 auto;border:0;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700;color:#fff;background:var(--blue);cursor:pointer;font-family:inherit}
+.goal-edit{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.goal-edit input{flex:1 1 160px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fbfcfe;color:var(--ink)}
+.goal-edit input:focus{outline:0;border-color:#9cc2fa;background:#fff}
+.goal-edit button{border:0;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:700;color:#fff;background:var(--blue);cursor:pointer;font-family:inherit}
+.goal-edit .ghost{background:#eef2f8;color:var(--ink2)}
+.link-mini{border:0;background:transparent;color:var(--blue-d);font-size:12px;padding:0 2px;cursor:pointer;font-family:inherit;text-decoration:underline}
+.goal-note{font-size:11.5px;color:var(--muted);margin-top:6px}
+
 /* ---------- 记录条目 ---------- */
 .records{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 .rec{display:flex;align-items:center;gap:10px;padding:7px 0}
@@ -181,6 +194,31 @@ form.add-row{display:flex;gap:8px;margin-top:12px;align-items:stretch;flex-wrap:
 .witem{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f2f6fb;font-size:13px}
 .witem:last-child{border-bottom:0}
 
+/* ---------- 日期选择 / 历史详情 ---------- */
+.datebar{margin-top:0}
+.datebar .dbtitle{font-size:12.5px;color:var(--ink2);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.datebar .dbrow{display:flex;gap:8px;align-items:center}
+.datebar input[type=date]{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fbfcfe;color:var(--ink)}
+.datebar input:focus{outline:0;border-color:#9cc2fa;background:#fff}
+.dbnav{border:1px solid var(--line);background:#f7faff;border-radius:12px;width:40px;height:40px;font-size:18px;line-height:1;color:var(--ink2);cursor:pointer;font-family:inherit;flex:0 0 auto}
+.dbnav:disabled{opacity:.4;cursor:default}
+.dbnow{border:0;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:#fff;background:var(--blue);cursor:pointer;font-family:inherit;flex:0 0 auto}
+.datebar.past .dbnow{background:#7f8ea3}
+.datebar .dbnote{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.daypick{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.daypick input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fbfcfe;color:var(--ink)}
+.daypick input:focus{outline:0;border-color:#9cc2fa;background:#fff}
+.daypick button{border:1px solid var(--line);background:#f7faff;border-radius:12px;padding:10px 13px;font-size:13px;color:var(--ink2);cursor:pointer;font-family:inherit;flex:0 0 auto}
+.hday{font-size:13.5px;font-weight:700;color:var(--ink)}
+.hblock{border-top:1px dashed var(--line);padding:10px 0 4px}
+.hblock:first-of-type{border-top:0;padding-top:8px}
+.hbtitle{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.hsub{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
+.kcal{font-size:12px;color:#c98a3c;font-weight:700;white-space:nowrap}
+.daychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12px;color:var(--ink2);cursor:pointer;font-family:inherit}
+.dchip.on{background:var(--blue);border-color:transparent;color:#fff;font-weight:700}
+
 /* ---------- 历史 ---------- */
 .hist{display:grid;gap:10px}
 .hcard{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);border-left:3px solid #bcd8fb}
@@ -266,9 +304,23 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 
 <div class="wrap">
 
+  <!-- 记录日期（补记用） -->
+  <section style="margin-top:14px">
+    <div class="card datebar" id="dateBar">
+      <div class="dbtitle">📅 记录日期（北京时间）</div>
+      <div class="dbrow">
+        <button class="dbnav" id="dbPrev" aria-label="前一天">‹</button>
+        <input type="date" id="dbDate" />
+        <button class="dbnav" id="dbNext" aria-label="后一天">›</button>
+        <button class="dbnow" id="dbToday">今天</button>
+      </div>
+      <div class="dbnote" id="dbNote">默认记录今天。选择过去的日期即可补填，那天的记录不会算进今天。</div>
+    </div>
+  </section>
+
   <!-- 饮水 -->
   <section>
-    <div class="sec-head"><span class="dot"></span><h2>饮水</h2><span class="hint">目标 2000 毫升</span></div>
+    <div class="sec-head"><span class="dot"></span><h2>饮水</h2><span class="hint" id="goalHint">目标 2000 毫升</span></div>
     <div class="card">
       <div class="water-top">
         <div class="ring-wrap">
@@ -281,11 +333,21 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
         </div>
         <div class="water-stats">
           <div class="big-num"><span id="waterTotal">0</span><small>ml 已喝</small></div>
-          <div class="stat-line">目标 <b>2000 ml</b></div>
+          <div class="stat-line">目标 <b id="goalText">2000 ml</b> <button class="link-mini" id="editGoal" type="button">✎ 修改</button></div>
           <div class="stat-line" id="waterLeft">还差 <b>2000</b> ml 达成目标</div>
         </div>
       </div>
       <button class="btn-drink" id="addWater">💧 喝一杯 +250ml</button>
+      <div class="water-custom">
+        <input type="number" id="waterCustom" min="1" max="2000" step="1" placeholder="自定义毫升数（1–2000 整数）" inputmode="numeric" />
+        <button id="addWaterCustom" type="button">记录</button>
+      </div>
+      <div class="goal-edit" id="goalEdit" style="display:none">
+        <input type="number" id="goalInput" min="100" max="5000" step="1" placeholder="每日目标毫升数（100–5000 整数）" inputmode="numeric" />
+        <button id="saveGoal" type="button">保存目标</button>
+        <button class="ghost" id="cancelGoal" type="button">取消</button>
+      </div>
+      <div class="goal-note" id="goalNote"></div>
       <div class="records" id="waterRecords"></div>
     </div>
   </section>
@@ -315,12 +377,12 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
       </div>
 
       <div class="nutri">
-        <div class="nutri-title">今日三餐记录</div>
+        <div class="nutri-title" id="mealRecTitle">今日三餐记录</div>
         <div class="wlist" id="mealRecords"></div>
       </div>
 
       <div class="nutri">
-        <div class="nutri-title">营养数据 · 今日三餐配比（按打卡折算）</div>
+        <div class="nutri-title" id="nutriTitle">营养数据 · 今日三餐配比（按打卡折算）</div>
         <div id="nutriBars"></div>
         <div class="bar-row" style="margin-top:2px">
           <span class="bl">三餐完成</span>
@@ -337,7 +399,7 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
       <div class="nutri">
         <div class="nutri-title">体重记录</div>
         <div class="weight">
-          <input type="number" id="wInput" step="0.1" min="20" max="300" placeholder="输入体重 (kg)" inputmode="decimal" />
+          <input type="number" id="wInput" step="0.01" min="20" max="300" placeholder="输入体重 (kg)" inputmode="decimal" />
           <button id="addWeight">记录</button>
         </div>
         <svg class="wchart" id="wChart" viewBox="0 0 320 110" preserveAspectRatio="none"></svg>
@@ -350,7 +412,16 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 
   <!-- 历史 -->
   <section>
-    <div class="sec-head"><span class="dot" style="background:#9b6ef3"></span><h2>历史记录</h2><span class="hint">最近 7 天</span></div>
+    <div class="sec-head"><span class="dot" style="background:#9b6ef3"></span><h2>历史记录</h2><span class="hint">选一天查看当天详情</span></div>
+    <div class="card">
+      <div class="daypick">
+        <input type="date" id="histDate" />
+        <button id="histToday">看今天</button>
+      </div>
+      <div id="histDetail"></div>
+      <div class="daychips" id="histChips"></div>
+    </div>
+    <div class="sec-head" style="margin-top:16px"><span class="dot" style="background:#c9d6e6"></span><h2 style="font-size:13px;color:var(--ink2)">最近 7 天速览</h2><span class="hint">不含今天</span></div>
     <div class="hist" id="hist"></div>
   </section>
 
@@ -391,7 +462,7 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 "use strict";
 
 var KEY = "health_log_v1";
-var GOAL = 2000;
+var DEFAULT_GOAL = 2000;
 var CUP = 250;
 
 var SPORTS = [
@@ -399,7 +470,7 @@ var SPORTS = [
   {id:"walk",  name:"散步", color:"#3fb98a", needKm:true,  emoji:"🚶"},
   {id:"bike",  name:"骑行", color:"#f2994a", needKm:true,  emoji:"🚴"},
   {id:"stretch",name:"拉伸",color:"#9b6ef3", needKm:false, emoji:"🧘"},
-  {id:"shop",  name:"逛街", color:"#e05c8a", needKm:true,  emoji:"🛍️"}
+  {id:"shop",  name:"逛街", color:"#e05c8a", needKm:false, needSteps:true, emoji:"🛍️"}
 ];
 
 var MEALS = [
@@ -409,7 +480,7 @@ var MEALS = [
 ];
 
 function defaults(){
-  return {nickname:"健康记录员", water:[], workouts:[], meals:{breakfast:null,lunch:null,dinner:null}, weights:[]};
+  return {nickname:"健康记录员", goal:DEFAULT_GOAL, water:[], workouts:[], meals:{}, weights:[]};
 }
 var S;
 try{
@@ -418,14 +489,11 @@ try{
 }catch(e){ S = defaults(); }
 if(!S || typeof S!=="object") S = defaults();
 ["water","workouts","weights"].forEach(function(k){ if(!Array.isArray(S[k])) S[k]=[]; });
-if(!S.meals) S.meals={};
-["breakfast","lunch","dinner"].forEach(function(m){
-  var v=S.meals[m];
-  if(v===undefined||v===null){ S.meals[m]={t:null,food:"",checked:false}; }
-  else if(typeof v==="number"){ S.meals[m]={t:v,food:"",checked:true}; } /* 兼容旧格式：只有打卡时间 */
-  else { S.meals[m]={t:v.t||null,food:v.food||"",checked:!!v.checked||!!v.t}; }
-});
+if(!S.meals || typeof S.meals!=="object") S.meals={};
 if(typeof S.nickname!=="string" || !S.nickname.trim()) S.nickname="健康记录员";
+if(typeof S.goal!=="number" || !isFinite(S.goal)) S.goal=DEFAULT_GOAL;
+S.goal=Math.round(S.goal);
+if(S.goal<100 || S.goal>5000) S.goal=DEFAULT_GOAL;
 
 var cur = "run";
 
@@ -437,8 +505,18 @@ function uid(){ return Date.now()+"-"+Math.random().toString(36).slice(2,7); }
 function pad(n){ return n<10?"0"+n:""+n; }
 function fmtTime(ts){ var d=new Date(ts); return pad(d.getHours())+":"+pad(d.getMinutes()); }
 function fmtDate(ts){ var d=new Date(ts); return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
-function dayKey(ts){ var d=new Date(ts); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
-function todayKey(){ return dayKey(Date.now()); }
+/* ---------- 北京时间（UTC+8）日期 ---------- */
+var BJ_OFF = 8*3600000;
+function bjParts(ts){ var d=new Date((ts||Date.now())+BJ_OFF); return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes()}; }
+function bjDay(ts){ var p=bjParts(ts); return p.y+"-"+pad(p.m)+"-"+pad(p.d); }
+function todayBJ(){ return bjDay(Date.now()); }
+function bjDayLabel(key){ var p=String(key).split("-"); return parseInt(p[1],10)+"月"+parseInt(p[2],10)+"日"; }
+function bjWeekday(key){ var p=String(key).split("-"); return ["周日","周一","周二","周三","周四","周五","周六"][new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()]; }
+function bjTimeOf(ts){ var p=bjParts(ts); return pad(p.h)+":"+pad(p.mi); }
+function tsAtDay(key,hh,mm){ var p=String(key).split("-"); return Date.UTC(+p[0],+p[1]-1,+p[2],hh||0,mm||0,0)-BJ_OFF; }
+function nowInDay(key){ var n=bjParts(Date.now()); return tsAtDay(key,n.h,n.mi); }
+function recDay(r){ return (r&&r.day)? r.day : bjDay(r&&r.t); }   /* 旧记录没有 day 字段时按原时间换算，日期不变 */
+function fmtInt(n){ n=Math.round(+n||0); return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 function fmtPace(minPerKm){
   if(!minPerKm || !isFinite(minPerKm) || minPerKm<=0) return "—";
   var total = Math.round(minPerKm*60);
@@ -446,6 +524,65 @@ function fmtPace(minPerKm){
   return m+"'"+pad(s)+"\" /公里";
 }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+/* ---------- 当前状态 ---------- */
+var curDay = todayBJ();   /* 正在记录的日期（默认今天，可选过去日期补记） */
+var viewDay = todayBJ();  /* 历史里正在查看的日期 */
+
+/* ---------- 数据迁移：只换存储结构，不改旧记录的日期与数量 ---------- */
+function migrate(){
+  var changed=false;
+  var legacy = ["breakfast","lunch","dinner"].some(function(k){ return Object.prototype.hasOwnProperty.call(S.meals,k); });
+  if(legacy){
+    var byDay={};
+    MEALS.forEach(function(m){
+      var v=S.meals[m.id];
+      if(v===undefined||v===null) return;
+      if(typeof v==="number") v={t:v,food:"",checked:true};
+      if(typeof v!=="object") return;
+      var day = v.t ? bjDay(v.t) : todayBJ();     /* 旧记录保留原有日期 */
+      if(!byDay[day]) byDay[day]={};
+      byDay[day][m.id]={t:v.t||null, food:v.food||"", checked:!!v.checked||!!v.t, savedAt:v.savedAt||null};
+    });
+    S.meals=byDay; changed=true;
+  }
+  ["water","workouts","weights"].forEach(function(k){
+    S[k].forEach(function(r){ if(r && !r.day && r.t){ r.day=bjDay(r.t); changed=true; } });
+  });
+  if(changed) save();
+}
+migrate();
+
+/* ---------- 三餐（按日期分组） ---------- */
+function mealsOf(day){ return S.meals[day] || {}; }
+function mealOf(day,id){ return mealsOf(day)[id] || {t:null,food:"",checked:false,savedAt:null}; }
+function ensureMealDay(day){ if(!S.meals[day]) S.meals[day]={}; return S.meals[day]; }
+function dayWord(){ return curDay===todayBJ() ? "今日" : bjDayLabel(curDay); }
+
+/* ---------- 能量估算（规则表，非精确营养值） ---------- */
+var KCAL_DB=[
+  ["小米粥",110],["白粥",70],["粥",90],["米饭",230],["白饭",230],["面条",350],["拉面",420],["米粉",300],["米线",300],
+  ["馒头",220],["包子",250],["饺子",300],["面包",250],["吐司",150],["三明治",300],["汉堡",500],["饼",180],
+  ["水煮蛋",70],["卤蛋",70],["荷包蛋",80],["鸡蛋",70],["煎蛋",110],["牛奶",130],["酸奶",110],["豆浆",80],["豆腐",100],["腐竹",180],
+  ["青菜",50],["蔬菜",50],["西兰花",50],["黄瓜",20],["番茄",25],["土豆",80],["红薯",110],["玉米",130],["南瓜",60],["茄子",40],
+  ["鸡胸",165],["鸡腿",220],["牛肉",250],["猪肉",300],["排骨",400],["红烧肉",450],["鱼",200],["虾",100],["海鲜",150],
+  ["火锅",700],["烧烤",600],["麻辣烫",500],["炒饭",600],["炒面",550],["盖饭",650],["咖喱",500],["沙拉",150],["炒菜",150],
+  ["苹果",90],["香蕉",100],["橙子",60],["葡萄",70],["西瓜",60],["蛋糕",350],["巧克力",250],["饼干",120],["坚果",200],["薯片",300],
+  ["咖啡",5],["奶茶",350],["可乐",140],["果汁",120],["啤酒",150]
+];
+var MEAL_BASE={breakfast:200, lunch:300, dinner:250};
+function estimateKcal(food, mealId){
+  var base=MEAL_BASE[mealId]||0;
+  if(!food) return {kcal:base, items:[]};
+  var work=String(food), items=[];
+  var list=KCAL_DB.slice().sort(function(a,b){ return b[0].length-a[0].length; });
+  for(var i=0;i<list.length;i++){
+    var k=list[i][0], idx=work.indexOf(k);
+    if(idx>=0){ items.push({n:k,kcal:list[i][1]}); work=work.slice(0,idx)+"　"+work.slice(idx+k.length); }
+  }
+  var extra=0; items.forEach(function(x){ extra+=x.kcal; });
+  return {kcal:Math.round(base+extra), items:items};
+}
 
 function toast(msg){
   var t=document.getElementById("toast");
@@ -458,23 +595,35 @@ function renderHead(){
   document.getElementById("nick").textContent = S.nickname;
   var d=new Date();
   var w=["周日","周一","周二","周三","周四","周五","周六"][d.getDay()];
-  document.getElementById("todayLine").textContent = (d.getMonth()+1)+"月"+d.getDate()+"日 "+w+(window.__DEMO? " · 演示模式（数据不保存）":" · 今天也要好好照顾自己");
+  var line;
+  if(curDay===todayBJ()) line=(d.getMonth()+1)+"月"+d.getDate()+"日 "+w+(window.__DEMO? " · 演示模式（数据不保存）":" · 今天也要好好照顾自己");
+  else line=bjDayLabel(curDay)+" "+bjWeekday(curDay)+" · 正在补记这一天（不影响今天）";
+  document.getElementById("todayLine").textContent = line;
 }
 
 /* ---------- 饮水 ---------- */
-function todayWater(){ var k=todayKey(); return S.water.filter(function(x){return dayKey(x.t)===k;}); }
+function dayWater(day){ return S.water.filter(function(x){return recDay(x)===day;}); }
+function mlOf(x){ return (x.ml===undefined||x.ml===null)? CUP : (+x.ml||0); }   /* 旧记录没有 ml 字段，当时就是记 250 */
+function dayWaterMl(day){ var t=0; dayWater(day).forEach(function(x){ t+=mlOf(x); }); return t; }
+function curGoal(){ var g=+S.goal; return (isFinite(g)&&g>=100&&g<=5000)? Math.round(g) : DEFAULT_GOAL; }
+function dayWorkouts(day,id){ return S.workouts.filter(function(x){return x.sport===id && recDay(x)===day;}); }
 function renderWater(){
-  var list=todayWater();
-  var total=list.length*CUP;
-  var pct=Math.min(100, Math.round(total/GOAL*100));
+  var list=dayWater(curDay);
+  var total=dayWaterMl(curDay);
+  var goal=curGoal();
+  var pct=Math.min(100, Math.round(total/goal*100));
   document.getElementById("waterTotal").textContent=total;
   document.getElementById("pctTxt").textContent=pct+"%";
-  document.getElementById("waterLeft").innerHTML = total>=GOAL
-    ? "🎉 已达成目标，超额 <b>"+(total-GOAL)+"</b> ml"
-    : "还差 <b>"+(GOAL-total)+"</b> ml 达成目标";
+  document.getElementById("goalText").textContent=goal+" ml";
+  document.getElementById("goalHint").textContent="目标 "+goal+" 毫升";
+  var note=document.getElementById("goalNote");
+  if(note) note.textContent="每次可自定义 1–2000 毫升的整数；目标可改为 100–5000 毫升的整数（只影响进度计算，不改已有记录）。";
+  document.getElementById("waterLeft").innerHTML = total>=goal
+    ? "🎉 已达成目标，超额 <b>"+(total-goal)+"</b> ml"
+    : "还差 <b>"+(goal-total)+"</b> ml 达成目标";
   var C=2*Math.PI*50;
   var arc=document.getElementById("ringArc");
-  var target=C*(1-Math.min(1,total/GOAL));
+  var target=C*(1-Math.min(1,total/goal));
   var from=parseFloat(arc.getAttribute("stroke-dashoffset"));
   if(isNaN(from)) from=C;
   arc.setAttribute("stroke-dashoffset", String(target)); /* 先直接给最终值，避免动画不执行时空白 */
@@ -487,10 +636,10 @@ function renderWater(){
     })();
   }
   var box=document.getElementById("waterRecords");
-  if(!list.length){ box.innerHTML='<div class="empty">今天还没有喝水记录，点上面的按钮开始吧 🥤</div>'; return; }
-  var h='<div class="list-title">今日饮水明细</div><div class="water-list">';
+  if(!list.length){ box.innerHTML='<div class="empty">'+dayWord()+'还没有喝水记录，点上面的按钮开始吧 🥤</div>'; return; }
+  var h='<div class="list-title">'+dayWord()+'饮水明细</div><div class="water-list">';
   list.slice().reverse().forEach(function(x){
-    h+='<div class="rec"><span class="rt">'+fmtTime(x.t)+'</span><span class="rv">+250 ml</span><span class="sp"></span>'
+    h+='<div class="rec"><span class="rt">'+bjTimeOf(x.t)+'</span><span class="rv">+'+mlOf(x)+' ml</span><span class="sp"></span>'
       +'<button class="del" data-delwater="'+x.id+'" aria-label="撤销">×</button></div>';
   });
   h+='</div>';
@@ -499,7 +648,6 @@ function renderWater(){
 
 /* ---------- 运动 ---------- */
 function sportById(id){ for(var i=0;i<SPORTS.length;i++){ if(SPORTS[i].id===id) return SPORTS[i]; } return SPORTS[0]; }
-function todayWorkouts(id){ var k=todayKey(); return S.workouts.filter(function(x){return x.sport===id && dayKey(x.t)===k;}); }
 function fmtDur(min){ if(min>=60){ var h=Math.floor(min/60), m=min%60; return h+" 小时"+(m?(" "+m+" 分钟"):""); } return min+" 分钟"; }
 
 function renderTabs(){
@@ -515,34 +663,50 @@ function renderTabs(){
 
 function renderExercise(){
   var s=sportById(cur);
-  var list=todayWorkouts(s.id);
-  var km=0,min=0;
-  list.forEach(function(x){ km+= (+x.km||0); min+=(+x.min||0); });
+  var list=dayWorkouts(curDay,s.id);
+  var km=0,min=0,steps=0,legacyKm=0;
+  list.forEach(function(x){
+    km+= (+x.km||0); min+=(+x.min||0); steps+=(+x.steps||0);
+    if(s.needSteps && x.steps===undefined) legacyKm+=(+x.km||0);   /* 旧记录：逛街当时记的是公里 */
+  });
 
   var h='<div class="ex-body">';
   h+='<div class="ex-summary">';
-  h+='<div class="stat-box" style="background:'+s.color+'14"><div class="k">今日'+s.name+'时长</div><div class="v">'+min+'<small>分钟</small></div></div>';
-  if(s.needKm) h+='<div class="stat-box" style="background:'+s.color+'14"><div class="k">今日'+s.name+'距离</div><div class="v">'+km.toFixed(2)+'<small>km</small></div></div>';
-  else h+='<div class="stat-box" style="background:'+s.color+'14"><div class="k">今日'+s.name+'次数</div><div class="v">'+list.length+'<small>次</small></div></div>';
+  h+='<div class="stat-box" style="background:'+s.color+'14"><div class="k">'+dayWord()+s.name+'时长</div><div class="v">'+min+'<small>分钟</small></div></div>';
+  if(s.needKm) h+='<div class="stat-box" style="background:'+s.color+'14"><div class="k">'+dayWord()+s.name+'距离</div><div class="v">'+km.toFixed(2)+'<small>km</small></div></div>';
+  else if(s.needSteps) h+='<div class="stat-box" style="background:'+s.color+'14"><div class="k">'+dayWord()+s.name+'步数</div><div class="v">'+fmtInt(steps)+'<small>步</small></div></div>';
+  else h+='<div class="stat-box" style="background:'+s.color+'14"><div class="k">'+dayWord()+s.name+'次数</div><div class="v">'+list.length+'<small>次</small></div></div>';
   h+='</div>';
+
+  if(s.needSteps && legacyKm>0){
+    h+='<div class="pace-note">📏 旧记录（当时按公里保存）：<b>'+legacyKm.toFixed(2)+' km</b></div>';
+  }
 
   if(s.needKm && list.length){
     var paces=list.slice().reverse().map(function(x){
       return (+x.min>0&& +x.km>0)? fmtPace((+x.min)/(+x.km)) : "—";
     });
     h+='<div class="pace-note" title="'+esc(paces.join("　·　"))+'">🏃 每次配速：'+esc(paces.join("　·　"))+'</div>';
-    h+='<div class="pace-note">📊 今日平均配速：<b>'+(km>0?fmtPace(min/km):"—")+'</b>（总分钟 '+min+' ÷ 总公里 '+km.toFixed(2)+'）</div>';
+    h+='<div class="pace-note">📊 '+dayWord()+'平均配速：<b>'+(km>0?fmtPace(min/km):"—")+'</b>（总分钟 '+min+' ÷ 总公里 '+km.toFixed(2)+'）</div>';
   }
 
   h+='<div class="list-title">记录明细</div>';
   if(!list.length){
-    h+='<div class="empty">今日暂无运动记录</div>';
+    h+='<div class="empty">'+dayWord()+'暂无运动记录</div>';
   }else{
     h+='<div class="ex-list">';
     list.slice().reverse().forEach(function(x){
-      var txt = s.needKm ? (+x.min)+' 分钟 · '+(+x.km||0).toFixed(2)+' km' : (+x.min)+' 分钟';
+      var txt;
+      if(s.needKm) txt=(+x.min)+' 分钟 · '+(+x.km||0).toFixed(2)+' km';
+      else if(s.needSteps){
+        var parts=[];
+        if(x.steps!==undefined) parts.push(fmtInt(+x.steps)+' 步');
+        else if(+x.km>0) parts.push((+x.km).toFixed(2)+' km（旧）');
+        txt=(+x.min)+' 分钟'+(parts.length?(' · '+parts.join(' · ')):'');
+      }
+      else txt=(+x.min)+' 分钟';
       var pace = (s.needKm && +x.km>0 && +x.min>0) ? '（'+fmtPace((+x.min)/(+x.km))+'）' : '';
-      h+='<div class="rec"><span class="rt">'+fmtTime(x.t)+'</span><span class="rv">'+txt+'</span>'
+      h+='<div class="rec"><span class="rt">'+bjTimeOf(x.t)+'</span><span class="rv">'+txt+'</span>'
         +'<span class="rv" style="color:'+s.color+';font-size:12px">'+pace+'</span><span class="sp"></span>'
         +'<button class="del" data-delwork="'+x.id+'" aria-label="撤销">×</button></div>';
     });
@@ -552,6 +716,7 @@ function renderExercise(){
   h+='<form class="add-row" id="exForm">'
     +'<input type="number" name="min" min="1" max="1440" step="1" placeholder="分钟" inputmode="numeric">'
     + (s.needKm ? '<input type="number" name="km" min="0" max="200" step="0.01" placeholder="公里" inputmode="decimal">' : '')
+    + (s.needSteps ? '<input type="number" name="steps" min="0" max="200000" step="1" placeholder="步数" inputmode="numeric">' : '')
     +'<button type="submit" style="background:'+s.color+'">添加</button></form>';
   h+='</div>';
 
@@ -560,13 +725,14 @@ function renderExercise(){
 
 /* ---------- 饮食 ---------- */
 function renderMeals(){
+  var m=mealsOf(curDay);
   document.querySelectorAll(".meal").forEach(function(el){
     var id=el.getAttribute("data-meal");
-    var m=S.meals[id];
-    el.classList.toggle("done", !!m.checked);
-    el.querySelector(".ms").textContent = m.checked ? "已打卡" : "未打卡";
+    var d=m[id]||{checked:false};
+    el.classList.toggle("done", !!d.checked);
+    el.querySelector(".ms").textContent = d.checked ? "已打卡" : "未打卡";
   });
-  var done=MEALS.filter(function(m){return S.meals[m.id].checked;}).length;
+  var done=MEALS.filter(function(x){ var d=m[x.id]; return d&&d.checked; }).length;
   document.getElementById("mealFill").style.width=(done/3*100)+"%";
   document.getElementById("mealVal").textContent=done+"/3";
 }
@@ -574,17 +740,19 @@ function renderMeals(){
 /* 今日三餐记录：像体重一样，单独列在下面（时间 + 吃了什么 + 撤销） */
 function renderMealRecords(){
   var box=document.getElementById("mealRecords");
+  var m=mealsOf(curDay);
   var rows=[];
-  MEALS.forEach(function(m){
-    var d=S.meals[m.id];
-    if(d.checked&&d.t) rows.push({id:m.id, emoji:m.emoji, name:m.name, t:d.t, food:d.food||""});
+  MEALS.forEach(function(x){
+    var d=m[x.id];
+    if(d&&d.checked&&d.t) rows.push({id:x.id, emoji:x.emoji, name:x.name, t:d.t, food:d.food||""});
   });
   rows.sort(function(a,b){ return a.t-b.t; });
-  if(!rows.length){ box.innerHTML='<div class="empty">今天还没有三餐记录</div>'; return; }
+  document.getElementById("mealRecTitle").textContent = dayWord()+"三餐记录";
+  if(!rows.length){ box.innerHTML='<div class="empty">'+dayWord()+'还没有三餐记录</div>'; return; }
   var h="";
   rows.forEach(function(r){
     h+='<div class="witem"><span class="rt">'+r.emoji+' '+r.name+'</span>'
-      +'<span class="rv">'+fmtTime(r.t)+'</span>'
+      +'<span class="rv">'+bjTimeOf(r.t)+'</span>'
       +'<span class="sp" style="flex:1"></span>'
       +'<span style="font-size:12.5px;color:var(--ink2);max-width:46%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+(r.food? esc(r.food):"（未填写内容）")+'</span>'
       +'<button class="del" data-delmeal="'+r.id+'" title="撤销这条记录">×</button></div>';
@@ -596,12 +764,12 @@ function renderMealFoods(){
   var box=document.getElementById("mealFoods");
   var ph={breakfast:"例：小米粥、水煮蛋、牛奶",lunch:"例：米饭、青菜、鸡胸肉",dinner:"例：面条、鸡蛋、青菜"};
   var h="";
-  MEALS.forEach(function(m){
-    var d=S.meals[m.id];
-    h+='<div class="food-row"><span class="fl">'+m.emoji+' '+m.name+'</span>'
-      +'<input type="text" data-meal-input="'+m.id+'" maxlength="60" value="'+esc(d.food||"")+'" '
-      +'placeholder="'+(d.checked? ph[m.id] : "先点上面的餐次打卡，再填写吃了什么")+'"'+(d.checked?"":" disabled")+' />'
-      +'<span class="fs" data-meal-status="'+m.id+'">'+(d.food?("已保存 "+fmtTime(d.savedAt||d.t||Date.now())):"")+'</span>'
+  MEALS.forEach(function(x){
+    var d=mealsOf(curDay)[x.id]||{checked:false,food:""};
+    h+='<div class="food-row"><span class="fl">'+x.emoji+' '+x.name+'</span>'
+      +'<input type="text" data-meal-input="'+x.id+'" maxlength="60" value="'+esc(d.food||"")+'" '
+      +'placeholder="'+(d.checked? ph[x.id] : "先点上面的餐次打卡，再填写吃了什么")+'"'+(d.checked?"":" disabled")+' />'
+      +'<span class="fs" data-meal-status="'+x.id+'">'+(d.food?("已保存 "+fmtTime(d.savedAt||d.t||Date.now())):"")+'</span>'
       +'</div>';
   });
   box.innerHTML=h;
@@ -609,15 +777,16 @@ function renderMealFoods(){
 
 /* 保存某一餐的“吃了什么”，返回是否真的写入 */
 function saveMealFood(id, val, silent){
-  var d=S.meals[id];
-  if(!d) return false;
+  var day=curDay;
+  var mm=ensureMealDay(day);
+  var d=mm[id]; if(!d) d=mm[id]={t:null,food:"",checked:false,savedAt:null};
   var v=String(val==null? "" : val).trim();
   if(d.food===v){ return false; }
   d.food=v;
-  if(v && !d.checked){ d.checked=true; d.t=d.t||Date.now(); }
+  if(v && !d.checked){ d.checked=true; d.t=d.t||nowInDay(day); }
   d.savedAt=Date.now();
   save();                                   /* 立即落盘 localStorage */
-  renderMeals(); renderMealRecords(); renderHist();
+  renderMeals(); renderMealRecords(); renderHist(); renderHistDetail(); renderDayChips();
   var st=document.querySelector('[data-meal-status="'+id+'"]');
   if(st){ st.textContent = v? ("已保存 "+fmtTime(d.savedAt)) : ""; st.classList.remove("saving"); }
   if(!silent) toast((MEALS.filter(function(m){return m.id===id;})[0].name)+"饮食内容已保存");
@@ -625,26 +794,29 @@ function saveMealFood(id, val, silent){
 }
 
 function renderNutri(){
+  var m=mealsOf(curDay);
   var h="";
-  MEALS.forEach(function(m){
-    var on=S.meals[m.id].checked;
-    var pct = on ? m.quota : 0;
-    h+='<div class="bar-row"><span class="bl">'+m.emoji+' '+m.name+'</span>'
-      +'<span class="bar-bg"><span class="bar-fill" style="width:'+pct+'%;background:'+m.color+'"></span></span>'
-      +'<span class="bv">'+(on?(m.quota+"%"):"—")+'</span></div>';
+  MEALS.forEach(function(x){
+    var d=m[x.id];
+    var on=!!(d&&d.checked);
+    var pct = on ? x.quota : 0;
+    h+='<div class="bar-row"><span class="bl">'+x.emoji+' '+x.name+'</span>'
+      +'<span class="bar-bg"><span class="bar-fill" style="width:'+pct+'%;background:'+x.color+'"></span></span>'
+      +'<span class="bv">'+(on?(x.quota+"%"):"—")+'</span></div>';
   });
   document.getElementById("nutriBars").innerHTML=h;
-  var w=todayWater().length*CUP;
-  document.getElementById("wFill").style.width=Math.min(100,w/GOAL*100)+"%";
-  document.getElementById("wVal").textContent=Math.round(w/GOAL*100)+"%";
+  document.getElementById("nutriTitle").textContent = "营养数据 · "+dayWord()+"三餐配比（按打卡折算）";
+  var w=dayWaterMl(curDay);
+  document.getElementById("wFill").style.width=Math.min(100,w/curGoal()*100)+"%";
+  document.getElementById("wVal").textContent=Math.round(w/curGoal()*100)+"%";
 }
 
 function renderWeight(){
   var list=S.weights.slice().sort(function(a,b){return a.t-b.t;});
-  var todayW=null, todayHas=false;
-  list.forEach(function(x){ if(dayKey(x.t)===todayKey()){ todayW=x.kg; todayHas=true; } });
-  document.getElementById("wInput").value = todayHas? todayW : "";
-  document.getElementById("wInput").placeholder = todayHas? ("今日 "+todayW+" kg") : "输入体重 (kg)";
+  var dayW=null, dayHas=false;
+  list.forEach(function(x){ if(recDay(x)===curDay){ dayW=x.kg; dayHas=true; } });
+  document.getElementById("wInput").value = dayHas? dayW : "";
+  document.getElementById("wInput").placeholder = dayHas? (dayWord()+" "+(+dayW).toFixed(2)+" kg") : "输入体重 (kg)";
 
   var svg=document.getElementById("wChart");
   if(list.length<2){ svg.innerHTML='<text x="160" y="60" text-anchor="middle" fill="#b6c2d2" font-size="12">记录 2 次以上即可查看趋势曲线</text>'; }
@@ -681,10 +853,10 @@ function renderWeight(){
     var prevIdx = list.length-2-i;
     var prev = prevIdx>=0 ? list[prevIdx] : null;
     var diff = prev ? (x.kg-prev.kg) : null;
-    var tag = diff===null ? "" : (diff>0? "↑ +"+diff.toFixed(1) : (diff<0? "↓ "+diff.toFixed(1) : "→ 持平"));
+    var tag = diff===null ? "" : (diff>0? "↑ +"+diff.toFixed(2) : (diff<0? "↓ "+diff.toFixed(2) : "→ 持平"));
     var col = diff===null? "" : (diff>0? "#c98a3c" : (diff<0? "#3f9d6e":"#93a2b6"));
-    h2+='<div class="witem"><span class="rt">'+fmtDate(x.t)+' '+fmtTime(x.t)+'</span>'
-      +'<span class="rv">'+x.kg+' kg</span>'
+    h2+='<div class="witem"><span class="rt">'+bjDayLabel(recDay(x))+' '+bjTimeOf(x.t)+'</span>'
+      +'<span class="rv">'+(+x.kg).toFixed(2)+' kg</span>'
       +'<span style="flex:1"></span><span style="color:'+col+';font-size:12px">'+tag+'</span>'
       +'<button class="del" data-delw="'+x.id+'">×</button></div>';
   });
@@ -692,50 +864,205 @@ function renderWeight(){
 }
 
 function renderTips(){
-  var w=todayWater().length*CUP;
-  var k=todayKey();
+  var w=dayWaterMl(curDay);
+  var goal=curGoal();
   var minTotal=0;
-  S.workouts.forEach(function(x){ if(dayKey(x.t)===k) minTotal+=(+x.min||0); });
-  var done=MEALS.filter(function(m){return S.meals[m.id].checked;}).length;
+  S.workouts.forEach(function(x){ if(recDay(x)===curDay) minTotal+=(+x.min||0); });
+  var m=mealsOf(curDay);
+  var done=MEALS.filter(function(x){ var d=m[x.id]; return d&&d.checked; }).length;
   var tips=[];
-  if(w<GOAL) tips.push("今天还差 <b>"+(GOAL-w)+" ml</b> 水，按一杯 250ml 算，再喝 "+Math.ceil((GOAL-w)/CUP)+" 杯就达标了。");
+  if(w<goal) tips.push(dayWord()+"还差 <b>"+(goal-w)+" ml</b> 水，按一杯 250ml 算，再喝 "+Math.ceil((goal-w)/CUP)+" 杯就达标了。");
   else tips.push("饮水已达标 💧，注意别一次性猛灌，少量多次更舒服。");
   if(done<3) tips.push("还有 <b>"+(3-done)+"</b> 餐没打卡，规律三餐是稳定能量和体重的基础。");
-  if(minTotal>=30) tips.push("今天活动量 <b>"+minTotal+" 分钟</b> 了，注意补充蛋白质（鸡蛋、奶、豆制品）和蔬菜。");
+  if(minTotal>=30) tips.push("活动量 <b>"+minTotal+" 分钟</b> 了，注意补充蛋白质（鸡蛋、奶、豆制品）和蔬菜。");
   else if(minTotal>0) tips.push("活动量偏少（"+minTotal+" 分钟），可以加一段 10 分钟拉伸。");
-  else tips.push("今天还没有运动记录，哪怕 15 分钟散步也算数。");
+  else tips.push(dayWord()+"还没有运动记录，哪怕 15 分钟散步也算数。");
   var list=S.weights.slice().sort(function(a,b){return a.t-b.t;});
   if(list.length>=3){
     var a=list[list.length-3].kg, b=list[list.length-1].kg;
-    if(b-a>0.6) tips.push("近三次体重上升 <b>"+(b-a).toFixed(1)+" kg</b>，晚餐主食减量、睡前 3 小时不进食。");
-    else if(a-b>0.6) tips.push("近三次体重下降 <b>"+(a-b).toFixed(1)+" kg</b>，注意蛋白质的摄入别掉，别过度节食。");
+    if(b-a>0.6) tips.push("近三次体重上升 <b>"+(b-a).toFixed(2)+" kg</b>，晚餐主食减量、睡前 3 小时不进食。");
+    else if(a-b>0.6) tips.push("近三次体重下降 <b>"+(a-b).toFixed(2)+" kg</b>，注意蛋白质的摄入别掉，别过度节食。");
   }
-  document.getElementById("tips").innerHTML='<h4>🌿 今日饮食建议</h4><ul>'+tips.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>";
+  document.getElementById("tips").innerHTML='<h4>🌿 '+dayWord()+'饮食建议</h4><ul>'+tips.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>";
 }
 
-/* ---------- 历史 ---------- */
+/* ---------- 历史：7 天速览 + 选一天看详情 ---------- */
 function renderHist(){
   var days={};
-  function add(k){ if(!days[k]) days[k]={water:0,min:0,km:0,meals:0,items:[],foods:[]}; return days[k]; }
-  S.water.forEach(function(x){ var d=add(dayKey(x.t)); d.water+=CUP; });
-  S.workouts.forEach(function(x){ var d=add(dayKey(x.t)); d.min+=(+x.min||0); d.km+=(+x.km||0); d.items.push(sportById(x.sport).name); });
-  MEALS.forEach(function(m){
-    var d=S.meals[m.id];
-    if(d.checked&&d.t){ var dd=add(dayKey(d.t)); dd.meals++; if(d.food) dd.foods.push(m.name+"："+d.food); }
+  function add(k){ if(!days[k]) days[k]={water:0,min:0,km:0,steps:0,legacyKm:0,meals:0,items:[],foods:[]}; return days[k]; }
+  S.water.forEach(function(x){ var d=add(recDay(x)); d.water+=mlOf(x); });
+  S.workouts.forEach(function(x){
+    var sp=sportById(x.sport);
+    var d=add(recDay(x));
+    d.min+=(+x.min||0);
+    if(sp.needKm) d.km+=(+x.km||0);
+    if(sp.needSteps){ if(x.steps!==undefined) d.steps+=(+x.steps||0); else d.legacyKm+=(+x.km||0); }
+    d.items.push(sp.name);
   });
-  var keys=Object.keys(days).filter(function(k){return k!==todayKey();}).sort().reverse().slice(0,7);
+  Object.keys(S.meals).forEach(function(day){
+    var mm=S.meals[day]; if(!mm) return;
+    MEALS.forEach(function(m){
+      var d=mm[m.id];
+      if(d&&d.checked&&d.t){ var dd=add(day); dd.meals++; if(d.food) dd.foods.push(m.name+"："+d.food); }
+    });
+  });
+  var keys=Object.keys(days).filter(function(k){return k!==todayBJ();}).sort().reverse().slice(0,7);
   var box=document.getElementById("hist");
   if(!keys.length){ box.innerHTML='<div class="card"><div class="empty">还没有历史记录，今天开始就是第一天 🌱</div></div>'; return; }
   var h="";
   keys.forEach(function(k){
     var d=days[k];
     var items=[...new Set(d.items)].join("、");
-    var mm=d.min?("运动 "+d.min+" 分钟"+(d.km?(" · "+d.km.toFixed(2)+" km"):"")+(items?("（"+items+"）"):"")):"无运动";
+    var mm=d.min?("运动 "+d.min+" 分钟"+(d.km?(" · "+d.km.toFixed(2)+" km"):"")+(d.steps?(" · 逛街 "+fmtInt(d.steps)+" 步"):"")+(d.legacyKm?(" · 逛街旧记录 "+d.legacyKm.toFixed(2)+" km"):"")+(items?("（"+items+"）"):"")):"无运动";
     h+='<div class="hcard"><div class="hd">'+fmtDate(new Date(k+"T00:00:00").getTime())+'</div>'
       +'<div class="hm">💧 饮水 '+d.water+' ml　|　🏃 '+mm+'<br />🍽 三餐打卡 '+d.meals+'/3'
       +(d.foods.length?("<br />📝 "+d.foods.join("　|　")):"")+'</div></div>';
   });
   box.innerHTML=h;
+}
+
+/* ---------- 历史：选一天看当天详情 ---------- */
+function hasRecordOn(day){
+  if(S.water.some(function(x){return recDay(x)===day;})) return true;
+  if(S.workouts.some(function(x){return recDay(x)===day;})) return true;
+  if(S.weights.some(function(x){return recDay(x)===day;})) return true;
+  var m=mealsOf(day);
+  for(var i=0;i<MEALS.length;i++){ if(m[MEALS[i].id]&&m[MEALS[i].id].checked) return true; }
+  return false;
+}
+function allRecordDays(){
+  var set={};
+  S.water.forEach(function(x){ set[recDay(x)]=1; });
+  S.workouts.forEach(function(x){ set[recDay(x)]=1; });
+  S.weights.forEach(function(x){ set[recDay(x)]=1; });
+  Object.keys(S.meals).forEach(function(day){
+    var m=S.meals[day]; if(!m) return;
+    MEALS.forEach(function(x){ if(m[x.id]&&m[x.id].checked) set[day]=1; });
+  });
+  return Object.keys(set).sort().reverse();
+}
+function renderHistDetail(){
+  var box=document.getElementById("histDetail"); if(!box) return;
+  var day=viewDay;
+  var h='<div class="hday">'+bjDayLabel(day)+' '+bjWeekday(day)+(day===todayBJ()?"（今天）":"")+'</div>';
+  if(!hasRecordOn(day)){ h+='<div class="empty">暂无记录</div>'; box.innerHTML=h; return; }
+
+  var water=S.water.filter(function(x){return recDay(x)===day;}).sort(function(a,b){return a.t-b.t;});
+  var outs=S.workouts.filter(function(x){return recDay(x)===day;}).sort(function(a,b){return a.t-b.t;});
+  var ws=S.weights.filter(function(x){return recDay(x)===day;}).sort(function(a,b){return a.t-b.t;});
+  var mm=mealsOf(day);
+
+  /* 饮水 */
+  h+='<div class="hblock"><div class="hbtitle">💧 饮水 '+(function(){var t=0;water.forEach(function(x){t+=mlOf(x);});return t;})()+' ml · '+water.length+' 次</div>';
+  if(water.length){
+    water.forEach(function(x){ h+='<div class="rec"><span class="rt">'+bjTimeOf(x.t)+'</span><span class="rv">+'+mlOf(x)+' ml</span></div>'; });
+  }else h+='<div class="empty" style="padding:4px 0">当日无饮水记录</div>';
+  h+='</div>';
+
+  /* 运动 */
+  h+='<div class="hblock"><div class="hbtitle">🏃 运动</div>';
+  if(!outs.length){ h+='<div class="empty" style="padding:4px 0">当日无运动记录</div>'; }
+  else{
+    var bySport={};
+    outs.forEach(function(x){ if(!bySport[x.sport]) bySport[x.sport]=[]; bySport[x.sport].push(x); });
+    Object.keys(bySport).forEach(function(sid){
+      var sp=sportById(sid), list=bySport[sid], km=0,min=0,steps=0,lkm=0;
+      list.forEach(function(x){
+        km+=(+x.km||0); min+=(+x.min||0); steps+=(+x.steps||0);
+        if(sp.needSteps && x.steps===undefined) lkm+=(+x.km||0);
+      });
+      h+='<div class="hsub" style="color:'+sp.color+'">'+sp.emoji+' '+sp.name+' · 共 '+min+' 分钟'
+        +(sp.needKm?(' · '+km.toFixed(2)+' km'):'')
+        +(sp.needSteps&&steps>0?(' · '+fmtInt(steps)+' 步'):'')
+        +(lkm?(' · 旧记录 '+lkm.toFixed(2)+' km'):'')
+        +' · '+list.length+' 次</div>';
+      list.forEach(function(x){
+        var txt;
+        if(sp.needKm) txt=(+x.min)+' 分钟 · '+(+x.km||0).toFixed(2)+' km';
+        else if(sp.needSteps){
+          var parts=[];
+          if(x.steps!==undefined) parts.push(fmtInt(+x.steps)+' 步');
+          else if(+x.km>0) parts.push((+x.km).toFixed(2)+' km（旧）');
+          txt=(+x.min)+' 分钟'+(parts.length?(' · '+parts.join(' · ')):'');
+        }
+        else txt=(+x.min)+' 分钟';
+        var pace=(sp.needKm && +x.km>0 && +x.min>0)?('　配速 '+fmtPace((+x.min)/(+x.km))):'';
+        h+='<div class="rec"><span class="rt">'+bjTimeOf(x.t)+'</span><span class="rv">'+txt+'</span>'
+          +'<span class="rv" style="color:'+sp.color+';font-size:12px">'+pace+'</span></div>';
+      });
+    });
+  }
+  h+='</div>';
+
+  /* 饮食 */
+  h+='<div class="hblock"><div class="hbtitle">🍽 饮食</div>';
+  var totalK=0, anyMeal=false;
+  MEALS.forEach(function(x){
+    var d=mm[x.id];
+    if(!d||!d.checked) return;
+    anyMeal=true;
+    var est=estimateKcal(d.food, x.id);
+    totalK+=est.kcal;
+    h+='<div class="rec"><span class="rt">'+x.emoji+' '+x.name+(d.t?(' · '+bjTimeOf(d.t)):'')+'</span>'
+      +'<span class="sp"></span><span class="kcal">≈'+est.kcal+' kcal</span></div>';
+    h+='<div class="rec" style="padding-top:0"><span class="rt" style="flex:1;color:var(--ink2)">'+(d.food?esc(d.food):"（未填写吃了什么）")+'</span></div>';
+  });
+  if(!anyMeal) h+='<div class="empty" style="padding:4px 0">当日无三餐打卡</div>';
+  else h+='<div class="rec" style="border-top:1px dashed var(--line);margin-top:4px"><span class="rt" style="font-weight:700">当日估算总能量</span>'
+    +'<span class="sp"></span><span class="kcal">≈'+totalK+' kcal</span></div>';
+  h+='<div class="hsub">能量按常见食物规则估算，仅供参考，不是精确营养值。</div>';
+  h+='</div>';
+
+  /* 体重 */
+  h+='<div class="hblock"><div class="hbtitle">⚖️ 体重</div>';
+  if(!ws.length) h+='<div class="empty" style="padding:4px 0">当日无体重记录</div>';
+  else ws.forEach(function(x){ h+='<div class="rec"><span class="rt">'+bjTimeOf(x.t)+'</span><span class="rv">'+(+x.kg).toFixed(2)+' kg</span></div>'; });
+  h+='</div>';
+
+  box.innerHTML=h;
+}
+function renderDayChips(){
+  var box=document.getElementById("histChips"); if(!box) return;
+  var days=allRecordDays().slice(0,30);
+  if(!days.length){ box.innerHTML='<div class="hsub" style="margin-top:10px">还没有任何历史记录，今天开始就是第一天 🌱</div>'; return; }
+  var h='<div class="hsub" style="margin-top:14px">有记录的日子（点一下切换查看）</div>';
+  days.forEach(function(d){
+    h+='<button class="dchip'+(d===viewDay?" on":"")+'" data-day="'+d+'">'+bjDayLabel(d)+(d===todayBJ()?" 今天":"")+'</button>';
+  });
+  box.innerHTML=h;
+}
+
+/* ---------- 日期选择（补记） ---------- */
+function renderDateBar(){
+  var inp=document.getElementById("dbDate");
+  if(inp && inp.value!==curDay) inp.value=curDay;
+  var bar=document.getElementById("dateBar");
+  var isToday=curDay===todayBJ();
+  if(bar) bar.classList.toggle("past", !isToday);
+  var note=document.getElementById("dbNote");
+  if(note) note.textContent = isToday
+    ? "当前记录的是今天。新记录会自动算在今天。"
+    : "当前记录的是 "+bjDayLabel(curDay)+"（"+bjWeekday(curDay)+"）。新记录会算在这一天，不会算进今天。";
+  var next=document.getElementById("dbNext");
+  if(next) next.disabled=isToday;
+}
+function shiftDay(n){
+  var p=curDay.split("-");
+  var t=Date.UTC(+p[0],+p[1]-1,+p[2]) + n*86400000;
+  var d=new Date(t);
+  var key=d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
+  if(key>todayBJ()){ toast("不能记录未来的日期"); return; }
+  curDay=key; onDayChanged();
+}
+function onDayChanged(){
+  renderDateBar(); renderHead(); renderWater(); renderTabs(); renderExercise();
+  renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderWeight(); renderTips();
+}
+function setViewDay(day){
+  viewDay=day;
+  var inp=document.getElementById("histDate");
+  if(inp && inp.value!==day) inp.value=day;
+  renderHistDetail(); renderDayChips();
 }
 
 /* ---------- 今日记录卡（canvas） ---------- */
@@ -764,19 +1091,19 @@ function buildCard(){
   c.fillStyle="#1f2b3c"; c.font="700 34px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
   c.fillText(S.nickname.slice(0,10),190,112);
   c.fillStyle="#8ea0b6"; c.font="24px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
-  c.fillText(fmtDate(Date.now())+" "+["周日","周一","周二","周三","周四","周五","周六"][new Date().getDay()]+" · 我的健康记录",190,146);
+  c.fillText(bjDayLabel(curDay)+" "+bjWeekday(curDay)+" · 我的健康记录",190,146);
   c.textAlign="right"; c.fillStyle="#2f80ed"; c.font="700 22px sans-serif";
   c.fillText("HEALTH",672,112);
 
   // 饮水卡
-  var wlist=todayWater(), wtotal=wlist.length*CUP, wpct=Math.min(100,Math.round(wtotal/GOAL*100));
+  var wlist=dayWater(curDay), wtotal=dayWaterMl(curDay), wpct=Math.min(100,Math.round(wtotal/curGoal()*100));
   rr(c,44,218,662,320,30); c.fillStyle="#ffffff"; c.fill();
   c.fillStyle="#2f80ed"; c.font="700 28px sans-serif"; c.textAlign="left";
-  c.fillText("💧 今日饮水",76,266);
+  c.fillText("💧 "+dayWord()+"饮水",76,266);
   // 环
   var cx=590, cy=372, rad=72;
   c.beginPath(); c.arc(cx,cy,rad,0,7); c.lineWidth=22; c.strokeStyle="#eaf1fa"; c.stroke();
-  c.beginPath(); c.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*(wtotal/GOAL));
+  c.beginPath(); c.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*(wtotal/curGoal()));
   c.lineWidth=22; c.lineCap="round"; c.strokeStyle="#2f80ed"; c.stroke();
   c.textAlign="center"; c.textBaseline="middle";
   c.fillStyle="#1c5fbd"; c.font="800 40px sans-serif"; c.fillText(wpct+"%",cx,cy-6);
@@ -785,26 +1112,26 @@ function buildCard(){
   c.fillStyle="#1f2b3c"; c.font="800 62px sans-serif"; c.fillText(String(wtotal),76,352);
   c.fillStyle="#93a2b6"; c.font="26px sans-serif"; c.fillText("ml / 2000 ml",76+String(wtotal).length*36+10,352);
   c.fillStyle="#5a6a80"; c.font="24px sans-serif";
-  c.fillText(wtotal>=GOAL? "🎉 已达成目标，超额 "+(wtotal-GOAL)+" ml" : "还差 "+(GOAL-wtotal)+" ml 达成目标",76,404);
+  c.fillText(wtotal>=curGoal()? "🎉 已达成目标，超额 "+(wtotal-curGoal())+" ml" : "还差 "+(curGoal()-wtotal)+" ml 达成目标",76,404);
   c.fillStyle="#93a2b6"; c.font="22px sans-serif";
-  c.fillText("记录 "+wlist.length+" 次 · 每次 250ml",76,452);
+  c.fillText("记录 "+wlist.length+" 次 · 共 "+wtotal+" ml · 目标 "+curGoal()+" ml",76,452);
 
   // 运动卡
   rr(c,44,562,662,392,30); c.fillStyle="#ffffff"; c.fill();
   c.fillStyle="#f2994a"; c.font="700 28px sans-serif"; c.fillText("🏃 今日运动",76,610);
-  var k=todayKey(), bySport={};
-  S.workouts.forEach(function(x){ if(dayKey(x.t)===k){ if(!bySport[x.sport]) bySport[x.sport]={min:0,km:0,n:0}; bySport[x.sport].min+=(+x.min||0); bySport[x.sport].km+=(+x.km||0); bySport[x.sport].n++; } });
+  var k=curDay, bySport={};
+  S.workouts.forEach(function(x){ if(recDay(x)===k){ if(!bySport[x.sport]) bySport[x.sport]={min:0,km:0,steps:0,n:0}; bySport[x.sport].min+=(+x.min||0); bySport[x.sport].km+=(+x.km||0); bySport[x.sport].steps+=(+x.steps||0); bySport[x.sport].n++; } });
   var ids=Object.keys(bySport);
   var y=666;
   if(!ids.length){
-    c.fillStyle="#93a2b6"; c.font="26px sans-serif"; c.fillText("今日暂无运动记录",76,y);
+    c.fillStyle="#93a2b6"; c.font="26px sans-serif"; c.fillText(dayWord()+"暂无运动记录",76,y);
   }else{
     ids.forEach(function(id){
       var s=sportById(id), d=bySport[id];
       c.beginPath(); c.arc(84,y-9,9,0,7); c.fillStyle=s.color; c.fill();
       c.fillStyle="#1f2b3c"; c.font="700 28px sans-serif";
       c.fillText(s.name,110,y);
-      var txt = d.min+" 分钟"+(s.needKm?(" · "+d.km.toFixed(2)+" km"):"");
+      var txt = d.min+" 分钟"+(s.needKm?(" · "+d.km.toFixed(2)+" km"):"")+(s.needSteps&&d.steps>0?(" · "+fmtInt(d.steps)+" 步"):"")+(s.needSteps&&d.km>0?(" · "+d.km.toFixed(2)+" km（旧）"):"");
       c.fillStyle="#5a6a80"; c.font="24px sans-serif";
       c.textAlign="right"; c.fillText(txt,672,y); c.textAlign="left";
       if(s.needKm && d.km>0){
@@ -821,7 +1148,7 @@ function buildCard(){
   rr(c,44,978,662,176,30); c.fillStyle="#ffffff"; c.fill();
   c.fillStyle="#5aa87a"; c.font="700 28px sans-serif"; c.fillText("🍽 今日三餐",76,1024);
   MEALS.forEach(function(m,i){
-    var x=76+i*212, d=S.meals[m.id], on=d.checked;
+    var x=76+i*212, d=mealOf(curDay,m.id), on=d.checked;
     rr(c,x,1046,192,74,16);
     c.fillStyle = on? "#eaf7f0" : "#f4f7fb"; c.fill();
     c.fillStyle = on? "#3f9d6e" : "#a8b4c4"; c.font="600 24px sans-serif";
@@ -841,9 +1168,69 @@ function buildCard(){
 
 /* ---------- 事件 ---------- */
 document.getElementById("addWater").addEventListener("click", function(){
-  S.water.push({id:uid(),t:Date.now()});
-  save(); renderWater(); renderNutri(); renderTips();
-  toast("已记录 250ml 💧");
+  addWaterRecord(CUP);
+  toast("已记录 "+CUP+"ml 💧"+(curDay===todayBJ()?"":" · "+bjDayLabel(curDay)));
+});
+
+/* ---------- 饮水：自定义毫升数 + 目标设置 ---------- */
+function parseWaterAmount(raw){
+  var s=String(raw==null?"":raw).trim();
+  if(s==="") return {err:"请输入喝水量"};
+  var v=Number(s);
+  if(!isFinite(v)) return {err:"请输入正确的数字"};
+  if(v<=0) return {err:"喝水量要大于 0"};
+  if(Math.floor(v)!==v) return {err:"请输入整数毫升"};
+  if(v>2000) return {err:"单次最多 2000 ml"};
+  return {v:v};
+}
+function addWaterRecord(ml){
+  S.water.push({id:uid(),t:nowInDay(curDay),day:curDay,ml:ml});
+  save(); renderWater(); renderNutri(); renderTips(); renderHist(); renderHistDetail(); renderDayChips();
+}
+document.getElementById("addWaterCustom").addEventListener("click", function(){
+  var inp=document.getElementById("waterCustom");
+  var r=parseWaterAmount(inp.value);
+  if(r.err){ toast(r.err); return; }         /* 空值 / 0 / 负数 / 非整数：不保存 */
+  addWaterRecord(r.v);
+  inp.value="";
+  toast("已记录 "+r.v+" ml 💧"+(curDay===todayBJ()?"":" · "+bjDayLabel(curDay)));
+});
+document.getElementById("waterCustom").addEventListener("keydown", function(e){
+  if(e.key==="Enter"){ e.preventDefault(); document.getElementById("addWaterCustom").click(); }
+});
+
+function parseGoal(raw){
+  var s=String(raw==null?"":raw).trim();
+  if(s==="") return {err:"请输入每日目标"};
+  var v=Number(s);
+  if(!isFinite(v)) return {err:"请输入正确的数字"};
+  if(v<=0) return {err:"目标要大于 0"};
+  if(Math.floor(v)!==v) return {err:"目标请填整数毫升"};
+  if(v<100||v>5000) return {err:"目标要在 100–5000 毫升之间"};
+  return {v:v};
+}
+function showGoalEditor(on){
+  var box=document.getElementById("goalEdit");
+  if(!box) return;
+  box.style.display = on? "flex":"none";
+  if(on){
+    var i=document.getElementById("goalInput");
+    i.value=curGoal();
+    setTimeout(function(){ try{ i.focus(); i.select(); }catch(e){} },50);
+  }
+}
+document.getElementById("editGoal").addEventListener("click", function(){ showGoalEditor(true); });
+document.getElementById("cancelGoal").addEventListener("click", function(){ showGoalEditor(false); });
+document.getElementById("saveGoal").addEventListener("click", function(){
+  var r=parseGoal(document.getElementById("goalInput").value);
+  if(r.err){ toast(r.err); return; }          /* 空值 / 0 / 负数 / 超出范围：不保存 */
+  S.goal=r.v; save();
+  showGoalEditor(false);
+  renderWater(); renderNutri(); renderTips();
+  toast("每日目标已改为 "+r.v+" ml");
+});
+document.getElementById("goalInput").addEventListener("keydown", function(e){
+  if(e.key==="Enter"){ e.preventDefault(); document.getElementById("saveGoal").click(); }
 });
 
 document.getElementById("tabs").addEventListener("click", function(e){
@@ -854,22 +1241,30 @@ document.getElementById("tabs").addEventListener("click", function(e){
 
 document.getElementById("exBody").addEventListener("submit", function(e){
   e.preventDefault();
-  var f=e.target; var min=parseFloat(f.min.value); var km=f.km?parseFloat(f.km.value):0;
+  var f=e.target; var min=parseFloat(f.min.value); var sp=sportById(cur);
+  var km=f.km?parseFloat(f.km.value):0;
+  var steps=f.steps?parseFloat(f.steps.value):0;
   if(!min || min<=0){ toast("请填写运动时长"); return; }
-  if(sportById(cur).needKm && (!km || km<=0)){ toast("请填写运动距离（公里）"); return; }
-  S.workouts.push({id:uid(),sport:cur,min:min,km:km,t:Date.now()});
-  save(); renderTabs(); renderExercise(); renderHist(); renderTips();
-  toast("已添加"+sportById(cur).name+"记录");
+  if(sp.needKm && (!km || km<=0)){ toast("请填写运动距离（公里）"); return; }
+  if(sp.needSteps && (!steps || steps<=0)){ toast("请填写步数"); return; }
+  var rec={id:uid(),sport:cur,min:min,t:nowInDay(curDay),day:curDay};
+  if(sp.needKm) rec.km=km;
+  if(sp.needSteps) rec.steps=steps;
+  S.workouts.push(rec);
+  save(); renderTabs(); renderExercise(); renderHist(); renderTips(); renderHistDetail(); renderDayChips();
+  toast("已添加"+sportById(cur).name+"记录"+(curDay===todayBJ()?"":"（"+bjDayLabel(curDay)+"）"));
 });
 
 document.getElementById("meals").addEventListener("click", function(e){
   var b=e.target.closest("[data-meal]"); if(!b) return;
   var id=b.getAttribute("data-meal");
   var meta=MEALS.filter(function(m){return m.id===id;})[0];
-  var d=S.meals[id];
+  var day=curDay;
+  var mm=ensureMealDay(day);
+  var d=mm[id]; if(!d) d=mm[id]={t:null,food:"",checked:false,savedAt:null};
   if(d.checked){ d.checked=false; toast("已取消"+meta.name+"打卡"); }
-  else { d.checked=true; d.t=Date.now(); toast(meta.name+"打卡成功 🍽，可在下方写吃了什么"); }
-  save(); renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderTips(); renderHist();
+  else { d.checked=true; d.t=d.t||nowInDay(day); toast(meta.name+"打卡成功 🍽，可在下方写吃了什么"); }
+  save(); renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderTips(); renderHist(); renderHistDetail(); renderDayChips();
   if(d.checked){
     var inp=document.querySelector('[data-meal-input="'+id+'"]');
     if(inp && !inp.value) setTimeout(function(){ inp.focus(); },80);
@@ -907,24 +1302,25 @@ document.addEventListener("click", function(e){
   var b=e.target.closest("[data-delmeal]"); if(!b) return;
   var id=b.getAttribute("data-delmeal");
   var meta=MEALS.filter(function(m){return m.id===id;})[0];
-  var d=S.meals[id];
+  var mm=ensureMealDay(curDay);
+  var d=mm[id]; if(!d) d=mm[id]={t:null,food:"",checked:false,savedAt:null};
   d.checked=false; d.t=null; d.food=""; d.savedAt=null;
   save();
-  renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderTips(); renderHist();
+  renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderTips(); renderHist(); renderHistDetail(); renderDayChips();
   toast(meta.name+"记录已撤销");
 });
 /* 离开页面前把正在输入的内容刷盘，防止手机切后台/关页丢字 */
 window.addEventListener("pagehide", function(){
   document.querySelectorAll("[data-meal-input]").forEach(function(inp){
     var id=inp.getAttribute("data-meal-input");
-    if(inp.value.trim()!==S.meals[id].food) saveMealFood(id, inp.value, true);
+    if(inp.value.trim()!==mealOf(curDay,id).food) saveMealFood(id, inp.value, true);
   });
 });
 document.addEventListener("visibilitychange", function(){
   if(document.visibilityState==="hidden"){
     document.querySelectorAll("[data-meal-input]").forEach(function(inp){
       var id=inp.getAttribute("data-meal-input");
-      if(inp.value.trim()!==S.meals[id].food) saveMealFood(id, inp.value, true);
+      if(inp.value.trim()!==mealOf(curDay,id).food) saveMealFood(id, inp.value, true);
     });
   }
 });
@@ -932,22 +1328,44 @@ document.addEventListener("visibilitychange", function(){
 document.getElementById("addWeight").addEventListener("click", function(){
   var v=parseFloat(document.getElementById("wInput").value);
   if(!v || v<=0){ toast("请输入体重"); return; }
-  var k=todayKey();
-  S.weights=S.weights.filter(function(x){ return dayKey(x.t)!==k; });
-  S.weights.push({id:uid(),kg:Math.round(v*10)/10,t:Date.now()});
-  save(); renderWeight(); renderTips();
-  toast("体重已记录");
+  var k=curDay;
+  S.weights=S.weights.filter(function(x){ return recDay(x)!==k; });
+  S.weights.push({id:uid(),kg:Math.round(v*100)/100,t:nowInDay(curDay),day:curDay});
+  save(); renderWeight(); renderTips(); renderHist(); renderHistDetail(); renderDayChips();
+  toast("体重已记录"+(curDay===todayBJ()?"":"（"+bjDayLabel(curDay)+"）"));
 });
 document.getElementById("wInput").addEventListener("keydown", function(e){ if(e.key==="Enter") document.getElementById("addWeight").click(); });
 
 document.addEventListener("click", function(e){
   var dw=e.target.closest("[data-delwater]");
-  if(dw){ S.water=S.water.filter(function(x){return x.id!==dw.getAttribute("data-delwater");}); save(); renderWater(); renderNutri(); renderTips(); renderHist(); toast("已撤销该记录"); return; }
+  if(dw){ S.water=S.water.filter(function(x){return x.id!==dw.getAttribute("data-delwater");}); save(); renderWater(); renderNutri(); renderTips(); renderHist(); renderHistDetail(); renderDayChips(); toast("已撤销该记录"); return; }
   var dl=e.target.closest("[data-delwork]");
-  if(dl){ S.workouts=S.workouts.filter(function(x){return x.id!==dl.getAttribute("data-delwork");}); save(); renderTabs(); renderExercise(); renderHist(); renderTips(); toast("已撤销该记录"); return; }
+  if(dl){ S.workouts=S.workouts.filter(function(x){return x.id!==dl.getAttribute("data-delwork");}); save(); renderTabs(); renderExercise(); renderHist(); renderTips(); renderHistDetail(); renderDayChips(); toast("已撤销该记录"); return; }
   var dwg=e.target.closest("[data-delw]");
-  if(dwg){ S.weights=S.weights.filter(function(x){return x.id!==dwg.getAttribute("data-delw");}); save(); renderWeight(); renderTips(); toast("已撤销该记录"); }
+  if(dwg){ S.weights=S.weights.filter(function(x){return x.id!==dwg.getAttribute("data-delw");}); save(); renderWeight(); renderTips(); renderHist(); renderHistDetail(); renderDayChips(); toast("已撤销该记录"); }
 });
+
+/* 历史：有记录的日子（点一下切换查看） */
+document.addEventListener("click", function(e){
+  var c=e.target.closest("[data-day]");
+  if(!c) return;
+  setViewDay(c.getAttribute("data-day"));
+});
+
+/* 日期选择（补记） */
+document.getElementById("dbDate").addEventListener("change", function(){
+  var v=this.value; if(!v) return;
+  if(v>todayBJ()){ this.value=todayBJ(); curDay=todayBJ(); toast("不能记录未来的日期"); onDayChanged(); return; }
+  curDay=v; onDayChanged();
+});
+document.getElementById("dbPrev").addEventListener("click", function(){ shiftDay(-1); });
+document.getElementById("dbNext").addEventListener("click", function(){ shiftDay(1); });
+document.getElementById("dbToday").addEventListener("click", function(){ curDay=todayBJ(); onDayChanged(); });
+document.getElementById("histDate").addEventListener("change", function(){
+  var v=this.value; if(!v) return;
+  setViewDay(v);
+});
+document.getElementById("histToday").addEventListener("click", function(){ setViewDay(todayBJ()); });
 
 /* 昵称 */
 var modal=document.getElementById("nickModal");
@@ -977,7 +1395,7 @@ mask.addEventListener("click", function(e){ if(e.target===mask) mask.classList.r
 document.getElementById("saveCard").addEventListener("click", function(){
   var url=document.getElementById("cardImg").src;
   var a=document.createElement("a");
-  a.href=url; a.download="我的健康记录-"+todayKey()+".png";
+  a.href=url; a.download="我的健康记录-"+curDay+".png";
   document.body.appendChild(a); a.click(); a.remove();
   toast("已保存图片（也可长按图片保存）");
 });
@@ -986,15 +1404,24 @@ document.getElementById("saveCard").addEventListener("click", function(){
 if(!raw && /[?&]demo=1/.test(location.search)){
   window.__DEMO=true;
   var t0=Date.now(), day=86400000;
-  S.water=[0,1,2,3,4].map(function(i){return {id:uid(),t:t0-(i*3+1)*3600000};});
+  S.water=[0,1,2,3,4].map(function(i){return {id:uid(),t:t0-(i*3+1)*3600000,day:todayBJ()};});
   S.workouts=[
-    {id:uid(),sport:"run",min:32,km:5.2,t:t0-4*3600000},
-    {id:uid(),sport:"walk",min:25,km:2.1,t:t0-2*3600000},
-    {id:uid(),sport:"stretch",min:15,km:0,t:t0-1*3600000}
+    {id:uid(),sport:"run",min:32,km:5.2,t:t0-4*3600000,day:todayBJ()},
+    {id:uid(),sport:"walk",min:25,km:2.1,t:t0-2*3600000,day:todayBJ()},
+    {id:uid(),sport:"stretch",min:15,km:0,t:t0-1*3600000,day:todayBJ()}
   ];
-  S.meals={breakfast:{t:t0-6*3600000,food:"小米粥、水煮蛋、牛奶",checked:true},
-           lunch:{t:t0-3*3600000,food:"米饭、清炒青菜、鸡胸肉",checked:true},
-           dinner:{t:null,food:"",checked:false}};
+  S.meals={};
+  S.meals[todayBJ()]={
+    breakfast:{t:t0-6*3600000,food:"小米粥、水煮蛋、牛奶",checked:true,savedAt:null},
+    lunch:{t:t0-3*3600000,food:"米饭、清炒青菜、鸡胸肉",checked:true,savedAt:null},
+    dinner:{t:null,food:"",checked:false,savedAt:null}
+  };
+  S.weights=[
+    {id:uid(),kg:62.4,t:t0-4*day},
+    {id:uid(),kg:62.1,t:t0-2*day},
+    {id:uid(),kg:61.8,t:t0-1*day},
+    {id:uid(),kg:61.5,t:t0-2*3600000}
+  ];
   S.weights=[
     {id:uid(),kg:62.4,t:t0-4*day},
     {id:uid(),kg:62.1,t:t0-2*day},
@@ -1031,8 +1458,12 @@ document.getElementById("clearAll").addEventListener("click", function(){
 });
 
 /* 首次渲染 */
+var dbInp=document.getElementById("dbDate"); dbInp.value=curDay; dbInp.max=todayBJ();
+var hInp=document.getElementById("histDate"); hInp.value=viewDay; hInp.max=todayBJ();
+renderDateBar();
 renderHead(); renderWater(); renderTabs(); renderExercise();
-renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderWeight(); renderTips(); renderHist();
+renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderWeight(); renderTips();
+renderHist(); renderHistDetail(); renderDayChips();
 if(/[?&]modal=1/.test(location.search)) document.getElementById("openCard").click();
 })();
 </script>
