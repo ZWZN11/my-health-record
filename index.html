@@ -284,6 +284,73 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 .water-list{max-height:150px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .water-list::-webkit-scrollbar{width:5px}
 .water-list::-webkit-scrollbar-thumb{background:#dbe4ee;border-radius:9px}
+
+/* --- 生活板块 --- */
+.life-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 0 10px}
+.life-tab{
+  border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:12px;
+  padding:8px 2px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.25;
+}
+.life-tab .te{font-size:17px;line-height:1.1}
+.life-tab.on{color:#fff;border-color:transparent;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.10)}
+.life-tab .lbadge{
+  position:absolute;top:-6px;right:-2px;background:#e05c5c;color:#fff;font-size:10px;
+  min-width:16px;height:16px;line-height:16px;border-radius:9px;text-align:center;padding:0 4px;font-weight:700;
+  box-shadow:0 1px 4px rgba(224,92,92,.45);
+}
+.life-tabs{padding-top:8px}
+.life-tab{position:relative}
+.life-body{min-height:236px}
+.life-list{max-height:172px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.life-list::-webkit-scrollbar{width:5px}
+.life-list::-webkit-scrollbar-thumb{background:#dbe4ee;border-radius:9px}
+.life-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid #f2f6fb;font-size:13.5px}
+.life-row:last-child{border-bottom:0}
+.life-row .lt{font-size:12px;color:var(--muted);flex:0 0 auto;width:42px;font-variant-numeric:tabular-nums;padding-top:2px}
+.life-row .ltxt{flex:1;min-width:0;color:var(--ink);word-break:break-word;line-height:1.45}
+.life-row .ltxt .ltag{font-size:12px;color:var(--ink2);margin-right:4px}
+.life-row.done .ltxt{color:var(--muted);text-decoration:line-through}
+.life-row .lx{border:0;background:#f1f5fa;color:var(--muted);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;flex:0 0 auto;font-family:inherit;padding:0}
+.life-row .lx:active{background:#ffe9e9;color:#e05c5c}
+.life-chip{
+  border:1px solid var(--line);background:#fbfcfe;color:var(--ink2);border-radius:999px;
+  padding:6px 11px;font-size:12.5px;cursor:pointer;font-family:inherit;
+}
+.life-chip.on{background:#eaf7f0;border-color:#bfe3cf;color:#2f7d5c;font-weight:700}
+.life-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.life-input, .life-body textarea{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+  font-size:14px;font-family:inherit;background:#fbfcfe;color:var(--ink);width:100%;
+}
+.life-input:focus, .life-body textarea:focus{outline:0;border-color:#9cc2fa;background:#fff}
+.life-body textarea{resize:vertical;min-height:52px}
+.life-add{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+.life-add button{
+  flex:0 0 auto;border:0;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700;
+  color:#fff;background:var(--blue);cursor:pointer;font-family:inherit;
+}
+.life-goal{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.life-goal input{flex:1 1 120px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;font-family:inherit;background:#fbfcfe;color:var(--ink)}
+.life-goal button{border:0;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:#fff;background:var(--blue);cursor:pointer;font-family:inherit}
+.life-goal .lg-now{font-size:12.5px;color:var(--ink2)}
+.life-prog{height:10px;border-radius:999px;background:#eef3f9;overflow:hidden;margin-top:8px}
+.life-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6db3ff,#2f80ed)}
+.life-sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.life-sub{font-size:12px;color:var(--muted);margin:2px 0 2px}
+.life-mood{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.life-mood button{
+  border:1.5px dashed #d9e6f5;border-radius:14px;padding:11px 4px;text-align:center;cursor:pointer;
+  background:#fbfdff;font-family:inherit;font-size:12.5px;color:var(--ink2);
+}
+.life-mood button .me{display:block;font-size:19px;line-height:1.2}
+.life-mood button.on{border-style:solid;border-color:#bfe3cf;background:linear-gradient(180deg,#f1fbf6,#e7f7ef);color:#2f7d5c;font-weight:700}
+.life-symp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.life-temp{display:flex;gap:8px;align-items:center;margin-top:10px}
+.life-temp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;font-family:inherit;background:#fbfcfe;color:var(--ink)}
+.life-temp button{border:0;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:#fff;background:#5aa87a;cursor:pointer;font-family:inherit}
+.life-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.sick-mark{fill:#e05c5c}
 </style>
 </head>
 <body>
@@ -315,6 +382,15 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
         <button class="dbnow" id="dbToday">今天</button>
       </div>
       <div class="dbnote" id="dbNote">默认记录今天。选择过去的日期即可补填，那天的记录不会算进今天。</div>
+    </div>
+  </section>
+
+  <!-- 生活（琐事 / 读书写作 / 身体 / 备忘） -->
+  <section>
+    <div class="sec-head"><span class="dot" style="background:#3fa9a0"></span><h2>生活</h2><span class="hint" id="lifeHint">琐事 · 读书写作 · 身体 · 备忘</span></div>
+    <div class="card">
+      <div class="life-tabs" id="lifeTabs"></div>
+      <div class="life-body" id="lifeBody"></div>
     </div>
   </section>
 
@@ -403,6 +479,7 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
           <button id="addWeight">记录</button>
         </div>
         <svg class="wchart" id="wChart" viewBox="0 0 320 110" preserveAspectRatio="none"></svg>
+        <div class="life-sub" id="wSick" style="display:none"></div>
         <div class="wlist" id="wList"></div>
       </div>
 
@@ -479,8 +556,20 @@ var MEALS = [
   {id:"dinner",    name:"晚餐", emoji:"🌙", quota:30, color:"#8aa6d6"}
 ];
 
+/* ---------- 生活（琐事 / 读书写作 / 身体 / 备忘） ---------- */
+var LIFE_TABS = [
+  {id:"daily", name:"日常", emoji:"📝", color:"#3fa9a0"},
+  {id:"study", name:"读书写作", emoji:"📚", color:"#2f80ed"},
+  {id:"body",  name:"身体", emoji:"🩺", color:"#e05c5c"},
+  {id:"memo",  name:"备忘", emoji:"🗒️", color:"#f2994a"}
+];
+var LIFE_TAGS = ["🚗出行","🏠家务","👥社交","💼工作","🎁礼物","🎬娱乐","🛒采购","🌤️其他"];
+var LIFE_SYMP = ["头痛","发热","咳嗽","胃疼","腰酸","乏力","嗓子疼","失眠"];
+var LIFE_MOODS = [{id:"good",name:"好",emoji:"😄"},{id:"ok",name:"一般",emoji:"🙂"},{id:"bad",name:"差",emoji:"😕"}];
+var lifeTab = "daily";
+
 function defaults(){
-  return {nickname:"健康记录员", goal:DEFAULT_GOAL, water:[], workouts:[], meals:{}, weights:[]};
+  return {nickname:"健康记录员", goal:DEFAULT_GOAL, water:[], workouts:[], meals:{}, weights:[], life:[], lifeGoals:{read:30,write:300}};
 }
 var S;
 try{
@@ -488,7 +577,9 @@ try{
   S = raw ? JSON.parse(raw) : defaults();
 }catch(e){ S = defaults(); }
 if(!S || typeof S!=="object") S = defaults();
-["water","workouts","weights"].forEach(function(k){ if(!Array.isArray(S[k])) S[k]=[]; });
+["water","workouts","weights","life"].forEach(function(k){ if(!Array.isArray(S[k])) S[k]=[]; });
+if(!S.lifeGoals || typeof S.lifeGoals!=="object") S.lifeGoals={read:30,write:300};
+["read","write"].forEach(function(k){ var g=+S.lifeGoals[k]; if(!isFinite(g)||g<=0) S.lifeGoals[k] = k==="read"?30:300; S.lifeGoals[k]=Math.round(S.lifeGoals[k]); });
 if(!S.meals || typeof S.meals!=="object") S.meals={};
 if(typeof S.nickname!=="string" || !S.nickname.trim()) S.nickname="健康记录员";
 if(typeof S.goal!=="number" || !isFinite(S.goal)) S.goal=DEFAULT_GOAL;
@@ -546,7 +637,7 @@ function migrate(){
     });
     S.meals=byDay; changed=true;
   }
-  ["water","workouts","weights"].forEach(function(k){
+  ["water","workouts","weights","life"].forEach(function(k){
     S[k].forEach(function(r){ if(r && !r.day && r.t){ r.day=bjDay(r.t); changed=true; } });
   });
   if(changed) save();
@@ -558,6 +649,184 @@ function mealsOf(day){ return S.meals[day] || {}; }
 function mealOf(day,id){ return mealsOf(day)[id] || {t:null,food:"",checked:false,savedAt:null}; }
 function ensureMealDay(day){ if(!S.meals[day]) S.meals[day]={}; return S.meals[day]; }
 function dayWord(){ return curDay===todayBJ() ? "今日" : bjDayLabel(curDay); }
+
+/* ---------- 生活：读写数据辅助 ---------- */
+function lifeOf(day, kind){
+  return S.life.filter(function(x){ return recDay(x)===day && x.kind===kind; }).sort(function(a,b){ return (a.t||0)-(b.t||0); });
+}
+function lifeHasDay(day){ return S.life.some(function(x){ return recDay(x)===day; }); }
+/* 身体：一天一条（同日多条取最新那条） */
+function bodyOf(day){
+  var arr=lifeOf(day,"body");
+  return arr.length? arr[arr.length-1] : null;
+}
+function lifeSickDays(){
+  var set={};
+  S.life.forEach(function(x){
+    if(x.kind!=="body") return;
+    /* 心情一般/差 或 有症状 或 体温≥37.3 都算不适 */
+    var bad = (x.mood && x.mood!=="good") || (x.symptoms && x.symptoms.length) || (+x.temp>=37.3);
+    if(bad) set[recDay(x)]=1;
+  });
+  return Object.keys(set);
+}
+function lifeTabById(id){ for(var i=0;i<LIFE_TABS.length;i++){ if(LIFE_TABS[i].id===id) return LIFE_TABS[i]; } return LIFE_TABS[0]; }
+/* 读书/写作的每日目标（0 或未设则不限） */
+function lifeGoal(kind){ var g=+S.lifeGoals[kind]; return (isFinite(g)&&g>0)? Math.round(g) : 0; }
+function lifeSum(day, kind, field){
+  var t=0; lifeOf(day,kind).forEach(function(x){ t+=(+x[field]||0); }); return t;
+}
+function lifeShort(kind){ return kind==="read"?"读书":(kind==="write"?"写作":"") }
+function renderLifeTabs(){
+  var box=document.getElementById("lifeTabs"); if(!box) return;
+  var memoLeft=S.life.filter(function(x){ return x.kind==="memo" && x.todo && !x.done; }).length;
+  var h="";
+  LIFE_TABS.forEach(function(t){
+    var on = t.id===lifeTab;
+    var badge = (t.id==="memo" && memoLeft)? '<span class="lbadge">'+memoLeft+'</span>' : "";
+    h+='<button class="life-tab'+(on?" on":"")+'" data-life-tab="'+t.id+'" style="'+(on?"background:"+t.color:"")+'">'
+      +'<span class="te">'+t.emoji+'</span><span>'+t.name+'</span>'+badge+'</button>';
+  });
+  box.innerHTML=h;
+}
+function lifeDayTitle(){
+  var n=S.life.filter(function(x){ return recDay(x)===curDay; }).length;
+  return dayWord()+" · 共 "+n+" 条";
+}
+function lifeRowHtml(rec, opts){
+  opts=opts||{};
+  var body="";
+  if(rec.kind==="daily"){
+    body=(rec.tag?('<span class="ltag">'+esc(rec.tag)+'</span>'):"")+esc(rec.text||"");
+  }else if(rec.kind==="study"){
+    var amount = rec.type==="read"? (rec.pages+" 页") : (rec.words+" 字");
+    body='<b>'+lifeShort(rec.type)+'</b> '+amount+(rec.title?('　'+esc(rec.title)):'');
+  }else if(rec.kind==="memo"){
+    body=esc(rec.text||"");
+  }else if(rec.kind==="body"){
+    var mm=LIFE_MOODS.filter(function(m){return m.id===rec.mood;})[0];
+    var parts=[];
+    if(mm) parts.push(mm.emoji+" "+mm.name);
+    if(rec.symptoms&&rec.symptoms.length) parts.push(rec.symptoms.join("、"));
+    if(rec.temp) parts.push(rec.temp+"℃");
+    body=parts.join("　")||"（未填写）";
+  }
+  var doneCls = rec.kind==="memo" && rec.todo && rec.done ? " done":"";
+  var left = opts.noTime? "" : '<span class="lt">'+bjTimeOf(rec.t)+'</span>';
+  var check = (opts.interactive && rec.kind==="memo" && rec.todo)
+    ? '<button class="lx" data-life-check="'+rec.id+'" style="background:'+(rec.done?"#e7f7ef":"#eef3f9")+';color:'+(rec.done?"#2f7d5c":"#93a2b6")+'" aria-label="完成">'+(rec.done?"✓":"○")+'</button>' : "";
+  var del = opts.interactive ? '<button class="lx" data-life-del="'+rec.id+'" aria-label="删除">×</button>' : "";
+  return '<div class="life-row'+doneCls+'">'+left+check+'<span class="ltxt">'+body+'</span>'+del+'</div>';
+}
+function lifeEmptyText(){
+  var map={daily:"还没有生活记录，随手记一条吧", study:"还没有读书写作记录", body:"还没有记录身体状况", memo:"还没有备忘"};
+  return map[lifeTab]||"还没有记录";
+}
+function renderLife(){
+  renderLifeTabs();
+  var box=document.getElementById("lifeBody"); if(!box) return;
+  var h="";
+  if(lifeTab==="daily"){
+    var rows=lifeOf(curDay,"daily");
+    h+='<div class="life-sub">'+lifeDayTitle()+'</div>';
+    h+='<div class="life-chips" id="lifeTagChips">';
+    LIFE_TAGS.forEach(function(t,i){ h+='<button class="life-chip" data-life-tag="'+i+'">'+t+'</button>'; });
+    h+='</div>';
+    h+='<div class="life-add"><input class="life-input" id="lifeDailyText" placeholder="今天做了什么（例：去菜市场买了菜）" maxlength="60" />'
+      +'<button id="lifeDailyAdd" type="button" style="background:#3fa9a0">记录</button></div>';
+    h+='<div class="life-list" id="lifeDailyList">';
+    if(!rows.length) h+='<div class="empty">'+lifeEmptyText()+'</div>';
+    else rows.slice().reverse().forEach(function(r){ h+=lifeRowHtml(r,{interactive:true}); });
+    h+='</div>';
+    box.innerHTML=h;
+    box.querySelectorAll("[data-life-tag]").forEach(function(b){ if(+b.getAttribute("data-life-tag")===lifeTagSel) b.classList.add("on"); });
+    return;
+  }
+  if(lifeTab==="study"){
+    var gp=lifeGoal("read"), gw=lifeGoal("write");
+    var sp=lifeSum(curDay,"study","pages"), sw=lifeSum(curDay,"study","words");
+    h+='<div class="life-sub">'+lifeDayTitle()+'</div>';
+    h+='<div class="life-sum">'
+      +'<div class="stat-box"><div class="k">今日读书</div><div class="v">'+sp+'<small>页</small></div></div>'
+      +'<div class="stat-box"><div class="k">今日写作</div><div class="v">'+sw+'<small>字</small></div></div>'
+      +'</div>';
+    if(gp){ h+='<div class="life-sub">读书目标 '+gp+' 页'+(sp>=gp?" ✓ 已达成":"，还差 "+(gp-sp)+" 页")+'</div><div class="life-prog"><i style="width:'+Math.min(100,Math.round(sp/gp*100))+'%"></i></div>'; }
+    if(gw){ h+='<div class="life-sub" style="margin-top:8px">写作目标 '+gw+' 字'+(sw>=gw?" ✓ 已达成":"，还差 "+(gw-sw)+" 字")+'</div><div class="life-prog"><i style="width:'+Math.min(100,Math.round(sw/gw*100))+'%;background:linear-gradient(90deg,#b7a4f5,#9b6ef3)"></i></div>'; }
+    h+='<div class="life-add">'
+      +'<button class="life-chip" id="studyTypeBtn" data-study-type="read" style="flex:0 0 auto">📖 读书</button>'
+      +'<input class="life-input" id="studyAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="页数（整数）" />'
+      +'<button id="studyAdd" type="button">记录</button></div>';
+    h+='<div class="life-add" style="margin-top:8px"><input class="life-input" id="studyTitle" placeholder="书名 / 文章名（可不填）" maxlength="40" /></div>';
+    h+='<div class="life-list" id="studyList" style="margin-top:6px">';
+    var all=lifeOf(curDay,"study");
+    if(!all.length) h+='<div class="empty">'+lifeEmptyText()+'</div>';
+    else all.slice().reverse().forEach(function(r){ h+=lifeRowHtml(r,{interactive:true}); });
+    h+='</div>';
+    /* 目标设置 */
+    h+='<div class="life-sub" style="margin-top:12px">每日目标（可改，几页 / 几字）</div>';
+    h+='<div class="life-goal"><span class="lg-now">📖 读书</span><input type="number" id="goalRead" min="0" step="1" inputmode="numeric" value="'+(gp||"")+'" placeholder="不限" /><span class="lg-now">页</span>'
+      +'<span class="lg-now">✍️ 写作</span><input type="number" id="goalWrite" min="0" step="1" inputmode="numeric" value="'+(gw||"")+'" placeholder="不限" /><span class="lg-now">字</span>'
+      +'<button id="lifeGoalSave" type="button">保存</button></div>';
+    box.innerHTML=h;
+    var tb=document.getElementById("studyTypeBtn");
+    if(tb){
+      tb.textContent = studyType==="read"? "📖 读书" : "✍️ 写作";
+      tb.setAttribute("data-study-type", studyType);
+      tb.style.background = studyType==="read"? "#eaf3ff" : "#f1ecfd";
+      tb.style.color = studyType==="read"? "#2f80ed" : "#7b5bd6";
+      tb.style.borderColor = studyType==="read"? "#bfd8fb" : "#d8c9f7";
+      var amt=document.getElementById("studyAmount");
+      if(amt) amt.placeholder = studyType==="read"? "页数（整数）" : "字数（整数）";
+    }
+    return;
+  }
+  if(lifeTab==="body"){
+    var cur=bodyOf(curDay)||{};
+    if(!bodyPick.mood && cur.mood) bodyPick.mood=cur.mood;
+    if(!bodyPick.symptoms && cur.symptoms) bodyPick.symptoms=cur.symptoms.slice();
+    if(bodyPick.temp===null && cur.temp!==undefined) bodyPick.temp=cur.temp||"";
+    h+='<div class="life-sub">'+lifeDayTitle()+' · 一天一条（再记会覆盖当天）</div>';
+    h+='<div class="life-mood" id="lifeMood">';
+    LIFE_MOODS.forEach(function(m){
+      h+='<button type="button" data-life-mood="'+m.id+'"'+(bodyPick.mood===m.id?' class="on"':"")+'><span class="me">'+m.emoji+'</span>'+m.name+'</button>';
+    });
+    h+='</div>';
+    h+='<div class="life-symp" id="lifeSymp">';
+    LIFE_SYMP.forEach(function(s){
+      var on = bodyPick.symptoms && bodyPick.symptoms.indexOf(s)>=0;
+      h+='<button class="life-chip'+(on?" on":"")+'" data-life-symp="'+s+'">'+s+'</button>';
+    });
+    h+='</div>';
+    h+='<div class="life-temp"><input type="number" id="lifeTemp" step="0.1" min="34" max="43" inputmode="decimal" placeholder="体温（℃啦，可空）" value="'+(bodyPick.temp||"")+'" />'
+      +'<button id="lifeBodySave" type="button">保存身体状态</button></div>';
+    h+='<div class="life-note">不适（一般/差）的日子会在体重曲线上打红圈，方便看出“这几天怎么了”。</div>';
+    h+='<div class="life-list" id="lifeBodyList"></div>';
+    box.innerHTML=h;
+    if(cur.mood||cur.temp||(cur.symptoms&&cur.symptoms.length)){
+      var bl=document.getElementById("lifeBodyList");
+      if(bl){
+        var btime=cur.t? ' <span style="color:var(--muted);font-size:12px">'+bjTimeOf(cur.t)+' 更新</span>' : "";
+        bl.innerHTML='<div class="life-row"><span class="ltxt" style="color:var(--ink2)">当天已记录'+btime+'</span></div>';
+      }
+    }
+    return;
+  }
+  /* 备忘 */
+  var memos=lifeOf(curDay,"memo");
+  h+='<div class="life-sub">'+lifeDayTitle()+'</div>';
+  h+='<div class="life-add"><input class="life-input" id="memoText" placeholder="要记住的事（例：买牛奶、交医保）" maxlength="80" />'
+    +'<button id="memoAdd" type="button" style="background:#f2994a">记录</button></div>';
+  h+='<div class="life-chips" id="memoFlags"><button class="life-chip" id="memoTodoBtn" type="button">✓ 当作待办（可勾完成）</button></div>';
+  h+='<div class="life-list" id="memoList" style="margin-top:6px">';
+  if(!memos.length) h+='<div class="empty">'+lifeEmptyText()+'</div>';
+  else memos.slice().reverse().forEach(function(r){ h+=lifeRowHtml(r,{interactive:true}); });
+  h+='</div>';
+  box.innerHTML=h;
+}
+var lifeTagSel = -1;   /* 当前选中的日常标签，-1=不选 */
+var studyType = "read"; /* 读书 / 写作 */
+var bodyPick = {mood:null, symptoms:null, temp:null};   /* 身体：当前选中的选项 */
+var memoTodoFlag = false;
 
 /* ---------- 能量估算（规则表，非精确营养值） ---------- */
 var KCAL_DB=[
@@ -819,7 +1088,8 @@ function renderWeight(){
   document.getElementById("wInput").placeholder = dayHas? (dayWord()+" "+(+dayW).toFixed(2)+" kg") : "输入体重 (kg)";
 
   var svg=document.getElementById("wChart");
-  if(list.length<2){ svg.innerHTML='<text x="160" y="60" text-anchor="middle" fill="#b6c2d2" font-size="12">记录 2 次以上即可查看趋势曲线</text>'; }
+  var sickNote0=document.getElementById("wSick");
+  if(list.length<2){ svg.innerHTML='<text x="160" y="60" text-anchor="middle" fill="#b6c2d2" font-size="12">记录 2 次以上即可查看趋势曲线</text>'; if(sickNote0){sickNote0.style.display="none";} }
   else{
     var pts=list.slice(-10);
     var vals=pts.map(function(p){return p.kg;});
@@ -838,6 +1108,20 @@ function renderWeight(){
       var x=ox+i*(w/(pts.length-1)), y=oy+(max-p.kg)/(max-min)*hgt;
       return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5" fill="#5aa87a"/>';
     }).join("");
+    /* 身体不适的日子在体重曲线上打红圈 */
+    var sickDays=lifeSickDays();
+    var marked=0;
+    dots+=pts.map(function(p,i){
+      if(sickDays.indexOf(recDay(p))<0) return "";
+      marked++;
+      var x=ox+i*(w/(pts.length-1)), y=oy+(max-p.kg)/(max-min)*hgt;
+      return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7.5" fill="none" stroke="#e05c5c" stroke-width="2"/>';
+    }).join("");
+    var sickNote=document.getElementById("wSick");
+    if(sickNote){
+      if(marked){ sickNote.style.display=""; sickNote.innerHTML='<span style="color:#e05c5c">○ 红圈 = 当天身体不适（'+marked+' 天）</span>'; }
+      else { sickNote.style.display="none"; sickNote.textContent=""; }
+    }
     svg.innerHTML='<path d="'+area+'" fill="rgba(90,168,122,.13)"/>'
       +'<path d="'+path+'" fill="none" stroke="#5aa87a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots
       +'<text x="4" y="107" fill="#a8b4c4" font-size="10">'+fmtDate(pts[0].t)+'</text>'
@@ -926,6 +1210,7 @@ function hasRecordOn(day){
   if(S.water.some(function(x){return recDay(x)===day;})) return true;
   if(S.workouts.some(function(x){return recDay(x)===day;})) return true;
   if(S.weights.some(function(x){return recDay(x)===day;})) return true;
+  if(lifeHasDay(day)) return true;
   var m=mealsOf(day);
   for(var i=0;i<MEALS.length;i++){ if(m[MEALS[i].id]&&m[MEALS[i].id].checked) return true; }
   return false;
@@ -935,6 +1220,7 @@ function allRecordDays(){
   S.water.forEach(function(x){ set[recDay(x)]=1; });
   S.workouts.forEach(function(x){ set[recDay(x)]=1; });
   S.weights.forEach(function(x){ set[recDay(x)]=1; });
+  S.life.forEach(function(x){ set[recDay(x)]=1; });
   Object.keys(S.meals).forEach(function(day){
     var m=S.meals[day]; if(!m) return;
     MEALS.forEach(function(x){ if(m[x.id]&&m[x.id].checked) set[day]=1; });
@@ -1017,6 +1303,29 @@ function renderHistDetail(){
   h+='<div class="hblock"><div class="hbtitle">⚖️ 体重</div>';
   if(!ws.length) h+='<div class="empty" style="padding:4px 0">当日无体重记录</div>';
   else ws.forEach(function(x){ h+='<div class="rec"><span class="rt">'+bjTimeOf(x.t)+'</span><span class="rv">'+(+x.kg).toFixed(2)+' kg</span></div>'; });
+  h+='</div>';
+
+  /* 生活（只读） */
+  var lifeAll=S.life.filter(function(x){return recDay(x)===day;}).sort(function(a,b){return (a.t||0)-(b.t||0);});
+  h+='<div class="hblock"><div class="hbtitle">🌱 生活</div>';
+  if(!lifeAll.length){ h+='<div class="empty" style="padding:4px 0">当日无生活记录</div>'; }
+  else{
+    /* 身体：只呈一条（最新） */
+    var bod=bodyOf(day);
+    if(bod){
+      var bmm=LIFE_MOODS.filter(function(m){return m.id===bod.mood;})[0];
+      var bp=[]; if(bmm) bp.push(bmm.emoji+" "+bmm.name);
+      if(bod.symptoms&&bod.symptoms.length) bp.push(bod.symptoms.join("、"));
+      if(bod.temp) bp.push(bod.temp+"℃");
+      if(bp.length) h+='<div class="hsub" style="color:#e05c5c">🩺 身体：'+esc(bp.join("　"))+'</div>';
+    }
+    var others=lifeAll.filter(function(x){ return x.kind!=="body"; });
+    if(others.length){
+      var listHtml="";
+      others.forEach(function(r){ listHtml+=lifeRowHtml(r,{interactive:false, noTime:true}); });
+      h+='<div class="life-list" style="max-height:150px">'+listHtml+'</div>';
+    }
+  }
   h+='</div>';
 
   box.innerHTML=h;
@@ -1336,6 +1645,154 @@ document.getElementById("addWeight").addEventListener("click", function(){
 });
 document.getElementById("wInput").addEventListener("keydown", function(e){ if(e.key==="Enter") document.getElementById("addWeight").click(); });
 
+/* ================= 生活板块事件 ================= */
+function lifeRefresh(){
+  save(); renderLife(); renderHist(); renderHistDetail(); renderDayChips(); renderWeight();
+}
+/* 读书/写作每日目标 */
+function parseLifeGoal(v){
+  var s=String(v==null?"":v).trim();
+  if(s==="") return {err:"请填写目标（不设就填 0）"};
+  var n=Number(s);
+  if(!isFinite(n)) return {err:"请输入正确的数字"};
+  if(n<0) return {err:"目标不能为负数"};
+  if(Math.floor(n)!==n) return {err:"请输入整数"};
+  if(n>100000) return {err:"目标太大了"};
+  return {v:n};
+}
+/* 读书/写作数量（页数 / 字数） */
+function parseStudyAmount(v){
+  var s=String(v==null?"":v).trim();
+  if(s==="") return {err:"请输入数量"};
+  var n=Number(s);
+  if(!isFinite(n)) return {err:"请输入正确的数字"};
+  if(n<=0) return {err:"数量要大于 0"};
+  if(Math.floor(n)!==n) return {err:"请输入整数"};
+  if(n>100000) return {err:"数量太大了"};
+  return {v:n};
+}
+
+/* tab 切换（事件委派） */
+document.addEventListener("click", function(e){
+  var tb=e.target.closest("[data-life-tab]");
+  if(tb){ lifeTab=tb.getAttribute("data-life-tab"); bodyPick={mood:null,symptoms:null,temp:null}; renderLife(); return; }
+  var lg=e.target.closest("[data-life-tag]");
+  if(lg){ var i=+lg.getAttribute("data-life-tag"); lifeTagSel = (lifeTagSel===i? -1 : i); renderLife(); return; }
+  var mb=e.target.closest("[data-life-mood]");
+  if(mb){ bodyPick.mood = (bodyPick.mood===mb.getAttribute("data-life-mood")? null : mb.getAttribute("data-life-mood")); renderLife(); return; }
+  var sb=e.target.closest("[data-life-symp]");
+  if(sb){
+    var name=sb.getAttribute("data-life-symp");
+    var arr=(bodyPick.symptoms||[]).slice();
+    var at=arr.indexOf(name);
+    if(at>=0) arr.splice(at,1); else arr.push(name);
+    bodyPick.symptoms=arr; renderLife(); return;
+  }
+  /* 备忘：待办勾选 / 删除 */
+  var ck=e.target.closest("[data-life-check]");
+  if(ck){
+    var cid=ck.getAttribute("data-life-check");
+    S.life.forEach(function(x){ if(x.id===cid) x.done=!x.done; });
+    lifeRefresh(); toast("已更新待办状态"); return;
+  }
+  var dl=e.target.closest("[data-life-del]");
+  if(dl){
+    var did=dl.getAttribute("data-life-del");
+    S.life=S.life.filter(function(x){ return x.id!==did; });
+    lifeRefresh(); toast("已删除该条生活记录"); return;
+  }
+});
+
+/* 日常：加一条 */
+document.addEventListener("click", function(e){
+  if(!e.target.closest("#lifeDailyAdd")) return;
+  var inp=document.getElementById("lifeDailyText");
+  if(!inp) return;
+  var txt=String(inp.value||"").trim();
+  if(!txt){ toast("请输入内容"); return; }
+  S.life.push({id:uid(), kind:"daily", t:nowInDay(curDay), day:curDay, text:txt,
+    tag: lifeTagSel>=0? LIFE_TAGS[lifeTagSel] : ""});
+  lifeTagSel=-1;
+  save(); renderLife(); renderHist(); renderHistDetail(); renderDayChips();
+  toast("已记录"+(curDay===todayBJ()?"":" · "+bjDayLabel(curDay)));
+});
+document.addEventListener("keydown", function(e){
+  if(e.key!=="Enter") return;
+  var t=e.target;
+  if(t && t.id==="lifeDailyText"){ e.preventDefault(); document.getElementById("lifeDailyAdd").click(); }
+  else if(t && t.id==="memoText"){ e.preventDefault(); document.getElementById("memoAdd").click(); }
+  else if(t && t.id==="studyAmount"){ e.preventDefault(); document.getElementById("studyAdd").click(); }
+  else if(t && t.id==="studyTitle"){ e.preventDefault(); document.getElementById("studyAdd").click(); }
+});
+
+/* 读书 / 写作 */
+document.addEventListener("click", function(e){
+  var tb=e.target.closest("#studyTypeBtn");
+  if(tb){ studyType = (studyType==="read"? "write":"read"); renderLife(); return; }
+  if(e.target.closest("#studyAdd")){
+    var amt=document.getElementById("studyAmount");
+    var r=parseStudyAmount(amt? amt.value : "");
+    if(r.err){ toast(r.err); return; }
+    var titleEl=document.getElementById("studyTitle");
+    var title=titleEl? String(titleEl.value||"").trim() : "";
+    var rec={id:uid(), kind:"study", t:nowInDay(curDay), day:curDay, type:studyType, title:title};
+    if(studyType==="read") rec.pages=r.v; else rec.words=r.v;
+    S.life.push(rec);
+    save(); renderLife(); renderHist(); renderHistDetail(); renderDayChips();
+    toast((studyType==="read"?"读书 ":"写作 ")+r.v+(studyType==="read"?" 页已记录":" 字已记录"));
+    return;
+  }
+  if(e.target.closest("#lifeGoalSave")){
+    var gr=parseLifeGoal(document.getElementById("goalRead").value);
+    if(gr.err){ toast("读书目标："+gr.err); return; }
+    var gw=parseLifeGoal(document.getElementById("goalWrite").value);
+    if(gw.err){ toast("写作目标："+gw.err); return; }
+    S.lifeGoals= {read:gr.v, write:gw.v};
+    save(); renderLife();
+    toast("每日目标已保存");
+    return;
+  }
+});
+
+/* 身体：保存当天状态（一天一条，再记覆盖） */
+document.addEventListener("click", function(e){
+  if(!e.target.closest("#lifeBodySave")) return;
+  var tempEl=document.getElementById("lifeTemp");
+  var temp=String(tempEl? tempEl.value : "").trim();
+  if(temp!==""){
+    var tn=Number(temp);
+    if(!isFinite(tn)){ toast("体温请输入数字"); return; }
+    if(tn<34 || tn>43){ toast("体温应在 34–43℃ 之间"); return; }
+  }
+  if(!bodyPick.mood && !(bodyPick.symptoms&&bodyPick.symptoms.length) && temp===""){ toast("请选一个状态或填点什么"); return; }
+  var day=curDay;
+  S.life=S.life.filter(function(x){ return !(x.kind==="body" && recDay(x)===day); });
+  S.life.push({id:uid(), kind:"body", t:nowInDay(day), day:day,
+    mood: bodyPick.mood||"", symptoms:(bodyPick.symptoms||[]).slice(), temp: temp===""? "" : temp});
+  bodyPick={mood:null,symptoms:null,temp:null};
+  lifeRefresh(); toast("身体状态已记录");
+});
+
+/* 备忘：加一条 */
+document.addEventListener("click", function(e){
+  if(e.target.closest("#memoTodoBtn")){
+    memoTodoFlag=!memoTodoFlag;
+    var b=document.getElementById("memoTodoBtn");
+    if(b){ b.classList.toggle("on", memoTodoFlag); b.textContent = memoTodoFlag? "✓ 待办（已开启，点记录生效）":"✓ 当作待办（可勾完成）"; }
+    return;
+  }
+  if(!e.target.closest("#memoAdd")) return;
+  var inp=document.getElementById("memoText");
+  if(!inp) return;
+  var txt=String(inp.value||"").trim();
+  if(!txt){ toast("请输入内容"); return; }
+  var rec={id:uid(), kind:"memo", t:nowInDay(curDay), day:curDay, text:txt};
+  if(memoTodoFlag){ rec.todo=true; rec.done=false; }
+  S.life.push(rec);
+  save(); renderLife(); renderHist(); renderHistDetail(); renderDayChips();
+  toast("已记录备忘"+(memoTodoFlag?"（待办）":"")+(curDay===todayBJ()?"":" · "+bjDayLabel(curDay)));
+});
+
 document.addEventListener("click", function(e){
   var dw=e.target.closest("[data-delwater]");
   if(dw){ S.water=S.water.filter(function(x){return x.id!==dw.getAttribute("data-delwater");}); save(); renderWater(); renderNutri(); renderTips(); renderHist(); renderHistDetail(); renderDayChips(); toast("已撤销该记录"); return; }
@@ -1461,7 +1918,7 @@ document.getElementById("clearAll").addEventListener("click", function(){
 var dbInp=document.getElementById("dbDate"); dbInp.value=curDay; dbInp.max=todayBJ();
 var hInp=document.getElementById("histDate"); hInp.value=viewDay; hInp.max=todayBJ();
 renderDateBar();
-renderHead(); renderWater(); renderTabs(); renderExercise();
+renderHead(); renderLife(); renderWater(); renderTabs(); renderExercise();
 renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderWeight(); renderTips();
 renderHist(); renderHistDetail(); renderDayChips();
 if(/[?&]modal=1/.test(location.search)) document.getElementById("openCard").click();
