@@ -351,6 +351,45 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 .life-temp button{border:0;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:#fff;background:#5aa87a;cursor:pointer;font-family:inherit}
 .life-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 .sick-mark{fill:#e05c5c}
+
+/* ---------- 视图切换（记录 / 统计） ---------- */
+.viewtabs{display:flex;gap:6px;margin:14px 0 2px;background:#eef2f8;padding:4px;border-radius:12px}
+.viewtabs .vt{flex:1;border:0;background:transparent;color:var(--ink2);font-family:inherit;font-size:14px;font-weight:600;padding:9px 6px;border-radius:9px;cursor:pointer}
+.viewtabs .vt.on{background:#fff;color:var(--blue-d);box-shadow:0 2px 8px rgba(31,64,120,.10)}
+.view{display:none}
+.view.on{display:block}
+
+/* ---------- 统计页 ---------- */
+.st-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.st-sum .cell{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.st-sum .cell.wide{grid-column:1 / -1}
+.st-sum .k{font-size:12px;color:var(--muted);line-height:1.6}
+.st-sum .v{font-size:19px;font-weight:700;margin-top:2px;color:var(--ink)}
+.st-sum .v small{font-size:12px;font-weight:600;color:var(--ink2);margin-left:3px}
+.st-day{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer}
+.st-day.today{border-color:#bcd6fb;box-shadow:0 2px 10px rgba(47,128,237,.10)}
+.st-day .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st-day .dt{font-weight:700;font-size:14px}
+.st-badge{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--blue-l);color:var(--blue-d);font-weight:700}
+.st-badge.done{background:#e6f7ee;color:#2f8f5b}
+.st-badge.miss{background:#fdeceb;color:#c8452f}
+.st-badge.none{background:#f1f4f9;color:#8a98ab}
+.st-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.st-f{background:#fafcff;border-radius:10px;padding:8px 10px;min-width:0}
+.st-f .k{font-size:11px;color:var(--muted)}
+.st-f .v{font-size:14px;font-weight:600;margin-top:1px;color:var(--ink);word-break:break-word}
+.st-f .sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.55}
+.st-bar{height:6px;border-radius:99px;background:#eaf1fa;margin-top:6px;overflow:hidden}
+.st-bar i{display:block;height:100%;background:linear-gradient(90deg,#6db3ff,#2f80ed)}
+.st-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.8}
+.st-empty{text-align:center;color:var(--muted);font-size:13px;padding:30px 12px;line-height:1.9}
+.st-err{background:#fdeceb;border:1px solid #f6c9c4;color:#a53b28;border-radius:14px;padding:14px;margin-top:12px}
+.st-err .et{font-weight:700;font-size:14px}
+.st-err .ed{font-size:12px;margin-top:5px;line-height:1.8}
+.st-err button{margin-top:10px;border:0;border-radius:10px;background:#c8452f;color:#fff;font-family:inherit;font-size:13px;font-weight:600;padding:8px 14px;cursor:pointer}
+.st-wt svg{width:100%;height:64px;display:block;margin:6px 0 2px}
+.loadbar{background:#fdeceb;border:1px solid #f6c9c4;color:#a53b28;border-radius:12px;padding:11px 13px;margin-top:12px;font-size:13px;line-height:1.7}
+.loadbar button{margin-left:8px;border:1px solid #e0a79e;background:#fff;color:#a53b28;border-radius:8px;font-family:inherit;font-size:12px;padding:4px 10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -370,6 +409,14 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 </header>
 
 <div class="wrap">
+
+  <div class="viewtabs" id="viewTabs">
+    <button class="vt on" data-view="record" type="button">记录</button>
+    <button class="vt" data-view="stats" type="button">统计</button>
+  </div>
+
+  <div class="view on" id="viewRecord">
+  <div id="loadErrBar" style="display:none"></div>
 
   <!-- 记录日期（补记用） -->
   <section style="margin-top:14px">
@@ -506,6 +553,18 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
     数据仅保存在本机浏览器（localStorage），换设备或清除缓存会丢失<br />刷新页面记录仍然在 · 无需登录<br />
     <button id="clearAll" class="linkbtn">清空本机记录</button>
   </footer>
+  </div><!-- /viewRecord -->
+
+  <div class="view" id="viewStats">
+    <section style="margin-top:12px">
+      <div class="sec-head"><span class="dot" style="background:#5b8def"></span><h2>最近 7 天统计</h2><span class="hint" id="stRange">-</span></div>
+      <div id="stError" style="display:none"></div>
+      <div id="stSummary"></div>
+      <div id="stRows"></div>
+      <div class="st-note" id="stNote"></div>
+    </section>
+  </div>
+
 </div>
 
 <!-- 记录卡 -->
@@ -569,27 +628,40 @@ var LIFE_MOODS = [{id:"good",name:"好",emoji:"😄"},{id:"ok",name:"一般",emo
 var lifeTab = "daily";
 
 function defaults(){
-  return {nickname:"健康记录员", goal:DEFAULT_GOAL, water:[], workouts:[], meals:{}, weights:[], life:[], lifeGoals:{read:30,write:300}};
+  return {nickname:"健康记录员", goal:DEFAULT_GOAL, water:[], workouts:[], meals:{}, weights:[], life:[], lifeGoals:{read:30,write:300}, dayGoals:{}};
 }
 var S;
-try{
-  var raw = localStorage.getItem(KEY);
-  S = raw ? JSON.parse(raw) : defaults();
-}catch(e){ S = defaults(); }
-if(!S || typeof S!=="object") S = defaults();
-["water","workouts","weights","life"].forEach(function(k){ if(!Array.isArray(S[k])) S[k]=[]; });
-if(!S.lifeGoals || typeof S.lifeGoals!=="object") S.lifeGoals={read:30,write:300};
-["read","write"].forEach(function(k){ var g=+S.lifeGoals[k]; if(!isFinite(g)||g<=0) S.lifeGoals[k] = k==="read"?30:300; S.lifeGoals[k]=Math.round(S.lifeGoals[k]); });
-if(!S.meals || typeof S.meals!=="object") S.meals={};
-if(typeof S.nickname!=="string" || !S.nickname.trim()) S.nickname="健康记录员";
-if(typeof S.goal!=="number" || !isFinite(S.goal)) S.goal=DEFAULT_GOAL;
-S.goal=Math.round(S.goal);
-if(S.goal<100 || S.goal>5000) S.goal=DEFAULT_GOAL;
+var raw = null;          /* 原始串：演示模式用它判断"本地有没有数据" */
+var LOAD_ERROR = null;   /* 读取失败：不能当成"没有记录"，也不能覆盖原始数据 */
+function normalizeState(s){
+  if(!s || typeof s!=="object") s=defaults();
+  ["water","workouts","weights","life"].forEach(function(k){ if(!Array.isArray(s[k])) s[k]=[]; });
+  if(!s.lifeGoals || typeof s.lifeGoals!=="object") s.lifeGoals={read:30,write:300};
+  ["read","write"].forEach(function(k){ var g=+s.lifeGoals[k]; if(!isFinite(g)||g<=0) s.lifeGoals[k] = k==="read"?30:300; s.lifeGoals[k]=Math.round(s.lifeGoals[k]); });
+  if(!s.meals || typeof s.meals!=="object") s.meals={};
+  if(typeof s.nickname!=="string" || !s.nickname.trim()) s.nickname="健康记录员";
+  if(typeof s.goal!=="number" || !isFinite(s.goal)) s.goal=DEFAULT_GOAL;
+  s.goal=Math.round(s.goal);
+  if(s.goal<100 || s.goal>5000) s.goal=DEFAULT_GOAL;
+  if(!s.dayGoals || typeof s.dayGoals!=="object") s.dayGoals={};   /* 每日目标快照：旧数据没有就补空对象 */
+  return s;
+}
+function readState(){
+  try{
+    raw = localStorage.getItem(KEY);
+    return {s:normalizeState(raw? JSON.parse(raw):defaults()), err:null};
+  }catch(e){
+    return {s:normalizeState(defaults()), err:(e&&e.message)? String(e.message) : "本地数据无法解析"};
+  }
+}
+(function(){ var _r=readState(); S=_r.s; LOAD_ERROR=_r.err; })();
 
 var cur = "run";
 
 function save(){
   if(window.__DEMO) return; /* 演示模式不写入本地存储 */
+  if(LOAD_ERROR) return;    /* 读取失败时暂停写入，避免覆盖原始数据 */
+  snapshotGoal(curDay);     /* 只给"今天"留目标快照；过去的日子不套今天的目标 */
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
 }
 function uid(){ return Date.now()+"-"+Math.random().toString(36).slice(2,7); }
@@ -875,6 +947,18 @@ function dayWater(day){ return S.water.filter(function(x){return recDay(x)===day
 function mlOf(x){ return (x.ml===undefined||x.ml===null)? CUP : (+x.ml||0); }   /* 旧记录没有 ml 字段，当时就是记 250 */
 function dayWaterMl(day){ var t=0; dayWater(day).forEach(function(x){ t+=mlOf(x); }); return t; }
 function curGoal(){ var g=+S.goal; return (isFinite(g)&&g>=100&&g<=5000)? Math.round(g) : DEFAULT_GOAL; }
+/* 某一天的目标：今天用当前目标；更早的日期只看当天快照，没有就是「未知」（0），绝不拿今天的目标倒推 */
+function goalOfDay(day){
+  if(day===todayBJ()) return curGoal();
+  if(!S.dayGoals) return 0;
+  var g=+S.dayGoals[day];
+  return (isFinite(g)&&g>=100&&g<=5000)? Math.round(g) : 0;
+}
+/* 只为"今天"留目标快照：改目标后当天的目标立刻跟着变 */
+function snapshotGoal(day){
+  if(!S.dayGoals) S.dayGoals={};
+  if(day===todayBJ()) S.dayGoals[day]=curGoal();
+}
 function dayWorkouts(day,id){ return S.workouts.filter(function(x){return x.sport===id && recDay(x)===day;}); }
 function renderWater(){
   var list=dayWater(curDay);
@@ -1533,7 +1617,7 @@ document.getElementById("cancelGoal").addEventListener("click", function(){ show
 document.getElementById("saveGoal").addEventListener("click", function(){
   var r=parseGoal(document.getElementById("goalInput").value);
   if(r.err){ toast(r.err); return; }          /* 空值 / 0 / 负数 / 超出范围：不保存 */
-  S.goal=r.v; save();
+  S.goal=r.v; S.dayGoals[todayBJ()]=r.v; save();
   showGoalEditor(false);
   renderWater(); renderNutri(); renderTips();
   toast("每日目标已改为 "+r.v+" ml");
@@ -1631,6 +1715,8 @@ document.addEventListener("visibilitychange", function(){
       var id=inp.getAttribute("data-meal-input");
       if(inp.value.trim()!==mealOf(curDay,id).food) saveMealFood(id, inp.value, true);
     });
+  } else {
+    onAppVisible();   /* 切回网站时重新计算统计 */
   }
 });
 
@@ -1888,8 +1974,274 @@ if(!raw && /[?&]demo=1/.test(location.search)){
   save();
 }
 
+
+/* ================= 统计页（最近 7 天） ================= */
+/* 窗口：今天 + 前 6 天（北京时间），正序；与记录页的补记日期无关 */
+function statsWindow(){
+  var out=[], p=todayBJ().split("-");
+  var base=Date.UTC(+p[0],+p[1]-1,+p[2]);
+  for(var i=6;i>=0;i--){
+    var d=new Date(base-i*86400000);
+    out.push(d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate()));
+  }
+  return out;
+}
+function statsOfDay(day){
+  var water=dayWaterMl(day);
+  var goal=goalOfDay(day);
+  var ws=S.workouts.filter(function(x){return recDay(x)===day;});
+  var minutes=0, per={}, order=[];
+  ws.forEach(function(x){
+    minutes+=(+x.min||0);
+    var sp=null;
+    for(var i=0;i<SPORTS.length;i++){ if(SPORTS[i].id===x.sport){ sp=SPORTS[i]; break; } }
+    var name=sp? sp.name : String(x.sport||"其他");
+    if(!per[name]){
+      per[name]={name:name,count:0,min:0,km:0,steps:0,needKm:!!(sp&&sp.needKm),needSteps:!!(sp&&sp.needSteps)};
+      order.push(name);
+    }
+    per[name].count++; per[name].min+=(+x.min||0);
+    if(per[name].needKm) per[name].km+=(+x.km||0);
+    if(per[name].needSteps) per[name].steps+=(+x.steps||0);
+  });
+  var perList=order.map(function(n){ return per[n]; });
+  var wlist=S.weights.filter(function(x){return recDay(x)===day;}).sort(function(a,b){return (a.t||0)-(b.t||0);});
+  var life=S.life.filter(function(x){return recDay(x)===day;});
+  var memo=life.filter(function(x){return x.kind==="memo";});
+  var bod=bodyOf(day);
+  return {
+    day:day, water:water, goal:goal,
+    wsCount:ws.length, minutes:minutes, per:perList,
+    kg:(wlist.length? (+wlist[wlist.length-1].kg) : null), hasKg:wlist.length>0,
+    daily:life.filter(function(x){return x.kind==="daily";}).length,
+    pages:lifeSum(day,"study","pages"),
+    words:lifeSum(day,"study","words"),
+    mood:(bod&&bod.mood)? bod.mood : "",
+    memoCount:memo.length,
+    memoTodo:memo.filter(function(x){return x.todo&&!x.done;}).length,
+    hasAny:(water>0)||ws.length>0||wlist.length>0||life.length>0
+  };
+}
+/* 体重折线：只连有记录的点，未记录的日期不补零 */
+function statsWeightSvg(rows){
+  var pts=[];
+  rows.forEach(function(r,i){ if(r.hasKg) pts.push({x:i,y:r.kg}); });
+  if(!pts.length) return "";
+  var mn=Math.min.apply(null,pts.map(function(p){return p.y;}));
+  var mx=Math.max.apply(null,pts.map(function(p){return p.y;}));
+  if(mx-mn<0.2){ var c=(mx+mn)/2; mn=c-0.3; mx=c+0.3; }
+  var W=320,H=64,P=10;
+  function X(i){ return P+i*(W-2*P)/6; }
+  function Y(v){ return H-P-(v-mn)/(mx-mn)*(H-2*P); }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';
+  for(var i=0;i<rows.length;i++){ s+='<line x1="'+X(i).toFixed(1)+'" y1="'+P+'" x2="'+X(i).toFixed(1)+'" y2="'+(H-P)+'" stroke="#eef2f8" stroke-width="1"/>'; }
+  if(pts.length>1){
+    var d=pts.map(function(p,i){ return (i?"L":"M")+X(p.x).toFixed(1)+" "+Y(p.y).toFixed(1); }).join(" ");
+    s+='<path d="'+d+'" fill="none" stroke="#5b8def" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  pts.forEach(function(p){ s+='<circle cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="3" fill="#5b8def"/>'; });
+  return s+'</svg>';
+}
+function renderStats(){
+  var boxS=document.getElementById("stSummary"), boxR=document.getElementById("stRows"),
+      errBox=document.getElementById("stError"), note=document.getElementById("stNote"),
+      range=document.getElementById("stRange");
+  if(!boxR) return;
+  if(LOAD_ERROR){
+    if(range) range.textContent="";
+    if(errBox){
+      errBox.style.display="block";
+      errBox.innerHTML='<div class="st-err"><div class="et">读取本机数据失败</div>'
+        +'<div class="ed">无法读取浏览器里保存的记录（'+esc(LOAD_ERROR)+'）。<br/>'
+        +'这<b>不代表你没有记录</b>——为避免覆盖原始数据，保存已暂停。<br/>'
+        +'请点「重新读取」重试；如果仍然失败，请不要点「清空本机记录」。</div>'
+        +'<button id="stRetry" type="button">重新读取</button></div>';
+      var rb=document.getElementById("stRetry");
+      if(rb) rb.addEventListener("click", retryLoad);
+    }
+    boxS.innerHTML=""; boxR.innerHTML=""; if(note) note.innerHTML="";
+    return;
+  }
+  if(errBox){ errBox.style.display="none"; errBox.innerHTML=""; }
+  var days=statsWindow(), today=todayBJ();
+  var rows=days.map(statsOfDay);
+  if(range) range.textContent=bjDayLabel(days[0])+" - "+bjDayLabel(days[6]);
+  var goalRows=rows.filter(function(r){return r.goal>0;});
+  var okRows=goalRows.filter(function(r){return r.water>=r.goal;});
+  var totalWater=rows.reduce(function(a,r){return a+r.water;},0);
+  var totalMin=rows.reduce(function(a,r){return a+r.minutes;},0);
+  var activeDays=rows.filter(function(r){return r.wsCount>0;}).length;
+  var totalRec=rows.reduce(function(a,r){return a+r.wsCount;},0);
+  var wIn=[];
+  rows.forEach(function(r){ if(r.hasKg) wIn.push({day:r.day,kg:r.kg}); });
+  var wDiff=(wIn.length>=2)? (wIn[wIn.length-1].kg-wIn[0].kg) : null;
+  var anyRecord=rows.some(function(r){return r.hasAny;});
+  if(!anyRecord){
+    boxS.innerHTML="";
+    boxR.innerHTML='<div class="st-empty">这一周还没有任何记录。<br/>开始记录饮水、运动或体重，这里会自动汇总。</div>';
+    if(note) note.innerHTML="";
+    return;
+  }
+  var h="";
+  h+='<div class="st-sum">';
+  h+='<div class="cell"><div class="k">达标天数</div><div class="v">'+okRows.length+'<small>天</small></div>'
+    +'<div class="k">有目标 '+goalRows.length+' 天（共 7 天）</div></div>';
+  h+='<div class="cell"><div class="k">运动总时长</div><div class="v">'+totalMin+'<small>分钟</small></div>'
+    +'<div class="k">动了 '+activeDays+' 天 · '+totalRec+' 次记录</div></div>';
+  h+='<div class="cell"><div class="k">体重变化</div><div class="v">'
+    +(wDiff===null? "-" : (wDiff>0? "+"+wDiff.toFixed(2) : wDiff.toFixed(2))+(wDiff===0? "": ""))+'</div>'
+    +'<div class="k">'+(wIn.length>=2? (wIn[0].kg.toFixed(2)+" → "+wIn[wIn.length-1].kg.toFixed(2)+" kg")
+        : (wIn.length? "仅 1 次记录，暂无法比较" : "本周无体重记录"))+'</div></div>';
+  h+='<div class="cell"><div class="k">本周饮水</div><div class="v">'+fmtInt(totalWater)+'<small>ml</small></div>'
+    +'<div class="k">日均 '+fmtInt(Math.round(totalWater/7))+' ml</div></div>';
+  h+='<div class="cell wide"><div class="k">体重趋势</div>'+statsWeightSvg(rows)
+    +'<div class="k">只连有记录的点，未记录的日期不补零</div></div>';
+  h+='</div>';
+  boxS.innerHTML=h;
+  var b="";
+  rows.forEach(function(r){
+    var isToday=(r.day===today);
+    b+='<div class="st-day'+(isToday?" today":"")+'" data-day="'+r.day+'">';
+    b+='<div class="hd"><span class="dt">'+bjDayLabel(r.day)+' '+bjWeekday(r.day)+'</span>';
+    if(isToday) b+='<span class="st-badge">今天 · 进行中</span>';
+    b+='</div><div class="st-grid">';
+    /* 水量 */
+    var badge, subTxt, pctTxt, barW=0;
+    if(r.goal>0){
+      var pct=Math.floor(r.water/r.goal*100);
+      barW=Math.max(0,Math.min(100,pct));
+      pctTxt=(r.water>=r.goal? "100%+" : pct+"%");
+      subTxt=(r.water>=r.goal? "已达标" : "还差 "+fmtInt(r.goal-r.water)+" ml");
+      badge=(r.water>=r.goal? '<span class="st-badge done">已达标</span>' : '<span class="st-badge miss">未达标</span>');
+    } else {
+      pctTxt="-"; subTxt="当天目标未记录"; badge='<span class="st-badge none">目标未知</span>';
+    }
+    b+='<div class="st-f"><div class="k">饮水 '+badge+'</div><div class="v">'+fmtInt(r.water)+' ml'
+      +(r.goal>0? ' <span style="color:var(--muted);font-weight:500">/ '+fmtInt(r.goal)+'</span>' : '')+'</div>'
+      +(r.goal>0? '<div class="st-bar"><i style="width:'+barW+'%"></i></div>' : '')
+      +'<div class="sub">'+pctTxt+' · '+subTxt+'</div></div>';
+    /* 运动 */
+    var ex;
+    if(r.wsCount===0){ ex="<div class='v'>0 分钟</div><div class='sub'>当天无运动记录</div>"; }
+    else{
+      var parts=[];
+      r.per.forEach(function(p){
+        var s=p.name+" "+p.count+" 次 · "+p.min+" 分钟";
+        if(p.needKm) s+=" · "+p.km.toFixed(2)+" km";
+        if(p.needSteps) s+=" · "+fmtInt(p.steps)+" 步";
+        parts.push(s);
+      });
+      ex="<div class='v'>"+r.minutes+" 分钟</div><div class='sub'>"+esc(parts.join("　"))+"</div>";
+    }
+    b+='<div class="st-f"><div class="k">运动</div>'+ex+'</div>';
+    /* 体重 */
+    var wt;
+    if(!r.hasKg){ wt="<div class='v'>-</div><div class='sub'>当天无体重记录</div>"; }
+    else{
+      var sub="";
+      if(wIn.length>=2){ var dd=r.kg-wIn[0].kg; sub="较本周首次 "+(dd>0? "+"+dd.toFixed(2) : dd.toFixed(2))+" kg"; }
+      wt="<div class='v'>"+r.kg.toFixed(2)+" kg</div><div class='sub'>"+sub+"</div>";
+    }
+    b+='<div class="st-f"><div class="k">体重</div>'+wt+'</div>';
+    /* 生活 */
+    var lf=[];
+    if(r.daily) lf.push("日常 "+r.daily+" 条");
+    if(r.pages) lf.push("读 "+r.pages+" 页");
+    if(r.words) lf.push("写 "+r.words+" 字");
+    if(r.mood){ var mm=LIFE_MOODS.filter(function(x){return x.id===r.mood;})[0]; lf.push("身体 "+(mm? mm.emoji+mm.name : r.mood)); }
+    if(r.memoCount) lf.push("备忘 "+r.memoCount+" 条"+(r.memoTodo? "（待办 "+r.memoTodo+"）":""));
+    var lfHtml = lf.length
+      ? ("<div class='v'>"+esc(lf.slice(0,3).join(" · "))+"</div><div class='sub'>"+esc(lf.slice(3).join(" · "))+"</div>")
+      : "<div class='v'>-</div><div class='sub'>当天无生活记录</div>";
+    b+='<div class="st-f"><div class="k">生活</div>'+lfHtml+'</div>';
+    b+='</div></div>';
+  });
+  boxR.innerHTML=b;
+  if(note){
+    var noGoal=rows.length-goalRows.length;
+    note.innerHTML='· 达标 = 实际水量 ≥ 当天目标（按实际毫升比较，不按四舍五入的百分比）；今天按当前记录计算。<br/>'
+      +'· 达标天数只统计「有目标记录」的日子'+(noGoal>0? ("，"+noGoal+" 天没有目标记录，显示「-」，不会拿今天的目标倒推。") : "。")+'<br/>'
+      +'· 运动时长可合计；距离按运动类型分别统计，不同类型不相加。<br/>'
+      +'· 体重只比较本周第一条与最后一条记录；没有记录的日期显示「-」，不补零。<br/>'
+      +'· 点某一天可以跳到记录页看当天详情。<br/>'
+      +'· 数据只保存在本机浏览器（localStorage），换设备不会同步。';
+  }
+}
+
+/* ================= 视图切换（记录 / 统计） ================= */
+function currentView(){ return (location.hash==="#/stats")? "stats" : "record"; }
+function applyView(){
+  var v=currentView();
+  var r=document.getElementById("viewRecord"), s=document.getElementById("viewStats");
+  if(r) r.classList.toggle("on", v==="record");
+  if(s) s.classList.toggle("on", v==="stats");
+  var tabs=document.querySelectorAll("#viewTabs .vt");
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle("on", tabs[i].getAttribute("data-view")===v);
+  if(v==="stats") renderStats();
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+document.getElementById("viewTabs").addEventListener("click", function(e){
+  var b=e.target.closest("[data-view]"); if(!b) return;
+  location.hash=(b.getAttribute("data-view")==="stats")? "#/stats" : "#/record";
+  applyView();
+});
+window.addEventListener("hashchange", applyView);
+/* 点统计页的某一天 → 回到记录页并定位该日详情 */
+document.addEventListener("click", function(e){
+  var row=e.target.closest(".st-day"); if(!row) return;
+  var day=row.getAttribute("data-day");
+  setViewDay(day);
+  location.hash="#/record";
+  applyView();
+  toast("已跳到 "+bjDayLabel(day)+" 的记录详情");
+});
+/* 跨天：每分钟检查一次"今天"是否变了 */
+var lastToday=todayBJ();
+setInterval(function(){
+  var t=todayBJ();
+  if(t===lastToday) return;
+  lastToday=t;
+  renderDateBar(); renderHead(); renderHist(); renderHistDetail(); renderDayChips();
+  if(currentView()==="stats") renderStats();
+}, 60000);
+function onAppVisible(){
+  var t=todayBJ();
+  if(t!==lastToday){ lastToday=t; renderDateBar(); renderHead(); }
+  if(currentView()==="stats") renderStats();
+}
+
+/* ================= 读取失败：提示重试，不当成"没有记录" ================= */
+function renderLoadErr(){
+  var bar=document.getElementById("loadErrBar"); if(!bar) return;
+  if(!LOAD_ERROR){ bar.style.display="none"; bar.innerHTML=""; return; }
+  bar.style.display="block";
+  bar.innerHTML='读取本机数据失败：'+esc(LOAD_ERROR)+'。为避免覆盖原始数据，已暂停保存。<button id="loadRetry" type="button">重新读取</button>';
+  var b=document.getElementById("loadRetry");
+  if(b) b.addEventListener("click", retryLoad);
+}
+function retryLoad(){
+  var r=readState();
+  if(r.err){
+    LOAD_ERROR=r.err;
+    renderLoadErr(); renderStats();
+    toast("仍然读取失败，原始数据没有被覆盖");
+    return;
+  }
+  S=r.s; LOAD_ERROR=null;
+  migrate();
+  renderLoadErr(); renderAll();
+  if(currentView()==="stats") renderStats();
+  toast("已重新读取本机数据");
+}
+function renderAll(){
+  renderDateBar();
+  renderHead(); renderLife(); renderWater(); renderTabs(); renderExercise();
+  renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderWeight(); renderTips();
+  renderHist(); renderHistDetail(); renderDayChips();
+}
+
 /* 对外暴露（便于调试与预览） */
-window.HealthCard={buildCard:buildCard,state:function(){return S;}};
+window.HealthCard={buildCard:buildCard,state:function(){return S;},stats:{window:statsWindow,ofDay:statsOfDay,render:renderStats,goalOfDay:goalOfDay}};
 
 /* 预览模式：?card=1 直接展示记录卡大图；?modal=1 打开记录卡弹窗 */
 if(/[?&]card=1/.test(location.search)){
@@ -1917,10 +2269,9 @@ document.getElementById("clearAll").addEventListener("click", function(){
 /* 首次渲染 */
 var dbInp=document.getElementById("dbDate"); dbInp.value=curDay; dbInp.max=todayBJ();
 var hInp=document.getElementById("histDate"); hInp.value=viewDay; hInp.max=todayBJ();
-renderDateBar();
-renderHead(); renderLife(); renderWater(); renderTabs(); renderExercise();
-renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderWeight(); renderTips();
-renderHist(); renderHistDetail(); renderDayChips();
+renderLoadErr();
+renderAll();
+applyView();
 if(/[?&]modal=1/.test(location.search)) document.getElementById("openCard").click();
 })();
 </script>
