@@ -32,12 +32,12 @@ body{
 
 /* ---------- 顶部 ---------- */
 header.top{
-  position:sticky;top:0;z-index:50;
+  position:relative;z-index:50;
   background:rgba(244,247,251,.92);
   backdrop-filter:saturate(1.4) blur(10px);
   border-bottom:1px solid var(--line);
 }
-.top-inner{max-width:560px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:11px}
+.top-inner{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;gap:11px}
 .avatar{
   width:44px;height:44px;border-radius:50%;
   background:linear-gradient(135deg,#dbeafe,#eaf6ff);
@@ -390,10 +390,31 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 .st-wt svg{width:100%;height:64px;display:block;margin:6px 0 2px}
 .loadbar{background:#fdeceb;border:1px solid #f6c9c4;color:#a53b28;border-radius:12px;padding:11px 13px;margin-top:12px;font-size:13px;line-height:1.7}
 .loadbar button{margin-left:8px;border:1px solid #e0a79e;background:#fff;color:#a53b28;border-radius:8px;font-family:inherit;font-size:12px;padding:4px 10px;cursor:pointer}
+/* ---------- PWA：顶部横幅 + 独立窗口安全区 ---------- */
+.topwrap{position:sticky;top:0;z-index:60}
+.pwa-banner{display:none;padding:9px 14px;text-align:center;font-size:12.5px;line-height:1.65;border-bottom:1px solid #f6c9c4;background:#fdeceb;color:#a53b28}
+.pwa-banner.show{display:block}
+.pwa-banner b{display:block;font-size:13.5px;margin-bottom:2px}
+.pwa-banner.upd{border-bottom-color:#c5dbff;background:#e8f1ff;color:#1c5fbd}
+button.pwa-banner.upd{width:100%;border:0;border-bottom:1px solid #c5dbff;background:#e8f1ff;color:#1c5fbd;font-family:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;cursor:pointer}
+button.pwa-banner.upd:active{background:#d9e8ff}
 </style>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<meta name="theme-color" content="#f4f7fb" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="健康记录" />
 </head>
 <body>
 
+<div class="topwrap">
+<div class="pwa-banner" id="netBanner" role="status">
+  <b>📴 当前离线</b>记录只保存在这台手机，没有云端备份，联网后也不会自动上传。
+</div>
+<button class="pwa-banner upd" id="updBanner" role="status" type="button" hidden>🆕 有新版本，点击刷新</button>
 <header class="top">
   <div class="top-inner">
     <div class="avatar" title="我的健康记录">🌱</div>
@@ -407,6 +428,7 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
     <button class="card-btn" id="openCard">今日记录卡</button>
   </div>
 </header>
+</div>
 
 <div class="wrap">
 
@@ -2273,6 +2295,77 @@ renderLoadErr();
 renderAll();
 applyView();
 if(/[?&]modal=1/.test(location.search)) document.getElementById("openCard").click();
+})();
+</script>
+<script>
+/* ================= PWA：离线提示 / 新版本提示 / Service Worker ================= */
+(function () {
+  var netB = document.getElementById('netBanner');
+  var updB = document.getElementById('updBanner');
+
+  /* --- 离线状态：只提示事实，不伪造 0、不谎报保存失败 --- */
+  function syncNet() {
+    var off = !navigator.onLine;
+    netB.classList.toggle('show', off);
+  }
+  window.addEventListener('online', syncNet);
+  window.addEventListener('offline', syncNet);
+  syncNet();
+
+  if (!('serviceWorker' in navigator)) return;
+
+  var pending = null;      // 等待激活的新 SW
+  var reloading = false;
+
+  function showUpd(sw) {
+    pending = sw || null;
+    updB.hidden = false;
+    updB.classList.add('show');
+  }
+  updB.addEventListener('click', function () {
+    if (pending) { pending.postMessage({ type: 'SKIP_WAITING' }); }
+    else { location.reload(); }
+  });
+
+  /* 新 SW 接管后整页重载，确保拿到新版静态资源 */
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
+
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').then(function (reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) showUpd(reg.waiting);
+      reg.addEventListener('updatefound', function () {
+        var nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpd(nw);
+        });
+      });
+      setTimeout(function () { reg.update(); }, 3000);
+      setInterval(function () { reg.update(); }, 3600000);
+      checkUpdateFlag();
+    }).catch(function (e) { console.warn('Service Worker 注册失败:', e); });
+  });
+
+  /* SW 发现线上内容变了 → 提示可刷新 */
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'CONTENT_UPDATED') showUpd(null);
+  });
+
+  /* 标记兜底：SW 在“页面加载完成前”就发现内容变了，消息会丢；改读缓存里的标记 */
+  function checkUpdateFlag() {
+    if (!('caches' in window)) return;
+    caches.keys().then(function (keys) {
+      keys.forEach(function (k) {
+        if (k.indexOf('health-record-') !== 0) return;
+        caches.open(k).then(function (c) { return c.match('./__update_flag'); })
+          .then(function (hit) { if (hit) showUpd(null); });
+      });
+    }).catch(function () { });
+  }
 })();
 </script>
 </body>
