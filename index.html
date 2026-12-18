@@ -398,6 +398,19 @@ footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22p
 .pwa-banner.upd{border-bottom-color:#c5dbff;background:#e8f1ff;color:#1c5fbd}
 button.pwa-banner.upd{width:100%;border:0;border-bottom:1px solid #c5dbff;background:#e8f1ff;color:#1c5fbd;font-family:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;cursor:pointer}
 button.pwa-banner.upd:active{background:#d9e8ff}
+
+/* ===== 备份与恢复 ===== */
+.bak-note{font-size:13px;line-height:1.7;color:var(--ink2)}
+.bak-warn{background:#fff6e6;border:1px solid #ffd9a0;color:#8a5a00;padding:9px 11px;border-radius:10px;font-size:12.5px;line-height:1.75}
+.bak-ok{background:#eefaf3;border:1px solid #bfe8d3;color:#1c6b47;padding:9px 11px;border-radius:10px;font-size:12.5px;line-height:1.7}
+.bak-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.bak-btns button{flex:1 1 46%;min-width:140px;padding:10px 8px;border-radius:10px;border:1px solid #d7e2ef;background:#f7fbff;color:#20384f;font-size:13px;cursor:pointer}
+.bak-btns button:active{background:#eaf3ff}
+.bak-sub{font-size:12px;color:var(--ink2);margin:8px 0 4px}
+.bak-item{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink2);padding:6px 0;border-bottom:1px dashed #e3ebf4}
+.bak-item button{border:1px solid #cfdcec;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;color:#2f80ed;cursor:pointer}
+.bak-why{font-size:12px;color:var(--ink2);margin-top:10px;line-height:1.7}
+.bak-note code{background:#f1f5fa;border-radius:4px;padding:1px 4px;font-size:11px;word-break:break-all}
 </style>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -571,6 +584,23 @@ button.pwa-banner.upd:active{background:#d9e8ff}
     <div class="hist" id="hist"></div>
   </section>
 
+  <!-- 备份与恢复 -->
+  <section>
+    <div class="sec-head"><span class="dot" style="background:#3fb98a"></span><h2>备份与恢复</h2><span class="hint">数据只在本机，记得常备份</span></div>
+    <div class="card">
+      <div class="bak-note" id="bakNote"></div>
+      <div class="bak-btns">
+        <button id="bakExport" type="button">⬇️ 导出备份文件</button>
+        <button id="bakCopy" type="button">📋 复制备份到剪贴板</button>
+        <button id="bakImportFile" type="button">⬆️ 从文件导入</button>
+        <button id="bakImportText" type="button">📥 从剪贴板导入</button>
+      </div>
+      <input type="file" id="bakFile" accept="application/json,.json,text/plain" style="display:none" />
+      <div class="bak-list" id="bakList"></div>
+      <div class="bak-why">备份可以直接发给我（微信 / 邮件），我帮你长期保存；换手机时导回来即可。导出的文件里只有记录本身，没有隐私外泄。</div>
+    </div>
+  </section>
+
   <footer class="foot">
     数据仅保存在本机浏览器（localStorage），换设备或清除缓存会丢失<br />刷新页面记录仍然在 · 无需登录<br />
     <button id="clearAll" class="linkbtn">清空本机记录</button>
@@ -654,7 +684,11 @@ function defaults(){
 }
 var S;
 var raw = null;          /* 原始串：演示模式用它判断"本地有没有数据" */
-var LOAD_ERROR = null;   /* 读取失败：不能当成"没有记录"，也不能覆盖原始数据 */
+var LOAD_ERROR = null;
+var WRITE_ERROR = null;    /* 写入失败（无痕/隐私模式/配额满/存储被禁）：必须如实告知 */
+var RECOVERED = null;      /* 自动从备份恢复时的说明 */
+var BAK_KEY = "health_log_bak_v1";   /* 本机备份环：最近若干次快照 */
+var MAX_BAK = 8;   /* 读取失败：不能当成"没有记录"，也不能覆盖原始数据 */
 function normalizeState(s){
   if(!s || typeof s!=="object") s=defaults();
   ["water","workouts","weights","life"].forEach(function(k){ if(!Array.isArray(s[k])) s[k]=[]; });
@@ -668,15 +702,139 @@ function normalizeState(s){
   if(!s.dayGoals || typeof s.dayGoals!=="object") s.dayGoals={};   /* 每日目标快照：旧数据没有就补空对象 */
   return s;
 }
+function stateHasData(st){
+  if(!st) return false;
+  if((st.water&&st.water.length)||(st.workouts&&st.workouts.length)||(st.weights&&st.weights.length)||(st.life&&st.life.length)) return true;
+  if(st.meals && Object.keys(st.meals).length) return true;
+  if(st.dayGoals && Object.keys(st.dayGoals).length) return true;
+  if(st.nickname && st.nickname!=="健康记录员") return true;
+  return false;
+}
+function countRecords(st){
+  if(!st) return 0;
+  var n=(st.water||[]).length+(st.workouts||[]).length+(st.weights||[]).length+(st.life||[]).length;
+  if(st.meals) Object.keys(st.meals).forEach(function(d){ n+=Object.keys(st.meals[d]||{}).length; });
+  return n;
+}
+function safeParseState(json){
+  try{ return normalizeState(JSON.parse(json)); }catch(e){ return null; }
+}
+
+/* ---------- 存储可用性探测：写进去再读出来，读不到就是存不了 ---------- */
+function probeStorage(){
+  try{
+    var k="__hr_probe__";
+    localStorage.setItem(k,"1");
+    var v=localStorage.getItem(k);
+    localStorage.removeItem(k);
+    if(v!=="1"){ WRITE_ERROR="浏览器没有真正保存这条记录"; return false; }
+    return true;
+  }catch(e){
+    WRITE_ERROR="浏览器拒绝保存（可能处于无痕 / 隐私模式，或站点存储被禁用）";
+    return false;
+  }
+}
+
+/* ---------- 本机备份环：每次保存留一份快照（localStorage） ---------- */
+function bakList(){
+  try{
+    var a=JSON.parse(localStorage.getItem(BAK_KEY)||"[]");
+    return (Array.isArray(a))? a : [];
+  }catch(e){ return []; }
+}
+function bakPush(json){
+  try{
+    var a=bakList();
+    var last=a[a.length-1];
+    if(last && last.data===json) return;
+    a.push({t:Date.now(), data:json});
+    while(a.length>MAX_BAK) a.shift();
+    localStorage.setItem(BAK_KEY, JSON.stringify(a));
+  }catch(e){ /* 备份环写不进去也不能影响主数据 */ }
+}
+
+/* ---------- IndexedDB 镜像：localStorage 被清掉时的第二道保险 ---------- */
+var IDB_NAME="health-record", IDB_STORE="kv";
+function idbPut(key,val){
+  return new Promise(function(res){
+    try{
+      if(!window.indexedDB) return res(false);
+      var rq=indexedDB.open(IDB_NAME,1);
+      rq.onupgradeneeded=function(){ var db=rq.result; if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE); };
+      rq.onerror=function(){ res(false); };
+      rq.onsuccess=function(){
+        try{
+          var db=rq.result, tx=db.transaction(IDB_STORE,"readwrite");
+          tx.objectStore(IDB_STORE).put(val,key);
+          tx.oncomplete=function(){ res(true); };
+          tx.onerror=function(){ res(false); };
+        }catch(e){ res(false); }
+      };
+      setTimeout(function(){ res(false); }, 4000);
+    }catch(e){ res(false); }
+  });
+}
+function idbGet(key){
+  return new Promise(function(res){
+    try{
+      if(!window.indexedDB) return res(null);
+      var rq=indexedDB.open(IDB_NAME,1);
+      rq.onupgradeneeded=function(){ var db=rq.result; if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE); };
+      rq.onerror=function(){ res(null); };
+      rq.onsuccess=function(){
+        try{
+          var db=rq.result, tx=db.transaction(IDB_STORE,"readonly");
+          var g=tx.objectStore(IDB_STORE).get(key);
+          g.onsuccess=function(){ res(g.result||null); };
+          g.onerror=function(){ res(null); };
+        }catch(e){ res(null); }
+      };
+      setTimeout(function(){ res(null); }, 4000);
+    }catch(e){ res(null); }
+  });
+}
+/* 页面打开时：本地空 + 备份里有 → 自动恢复（并写回 localStorage） */
+function restoreFromBackups(){
+  var baks=bakList();
+  for(var i=baks.length-1;i>=0;i--){
+    var st=safeParseState(baks[i].data);
+    if(st && stateHasData(st)){
+      RECOVERED="检测到本机记录被清空，已从 "+new Date(baks[i].t).toLocaleString("zh-CN")+" 的备份自动恢复";
+      return st;
+    }
+  }
+  return null;
+}
 function readState(){
   try{
     raw = localStorage.getItem(KEY);
-    return {s:normalizeState(raw? JSON.parse(raw):defaults()), err:null};
+    if(raw){
+      try{ return {s:normalizeState(JSON.parse(raw)), err:null}; }
+      catch(e){ return {s:normalizeState(defaults()), err:"本地数据无法解析（可能已损坏）"}; }
+    }
+    var st=restoreFromBackups();
+    if(st){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} return {s:st, err:null}; }
+    return {s:normalizeState(defaults()), err:null};
   }catch(e){
-    return {s:normalizeState(defaults()), err:(e&&e.message)? String(e.message) : "本地数据无法解析"};
+    return {s:normalizeState(defaults()), err:(e&&e.message)? String(e.message) : "本地数据无法读取"};
   }
 }
-(function(){ var _r=readState(); S=_r.s; LOAD_ERROR=_r.err; })();
+/* localStorage 空但 IndexedDB 里有 → 也恢复（异步，等页面起来后补） */
+function restoreFromIDB(){
+  if(raw) return;
+  idbGet("state").then(function(json){
+    if(!json) return;
+    var st=safeParseState(json);
+    if(!st || !stateHasData(st)) return;
+    S=st;
+    RECOVERED="检测到 localStorage 被清空，已从 IndexedDB 备份自动恢复";
+    try{ localStorage.setItem(KEY, json); }catch(e){}
+    try{ migrate(); }catch(e){}
+    renderLoadErr(); renderAll();
+    if(currentView()==="stats") renderStats();
+    toast("已自动恢复备份数据");
+  });
+}(function(){ var _r=readState(); S=_r.s; LOAD_ERROR=_r.err; })();
 
 var cur = "run";
 
@@ -684,7 +842,167 @@ function save(){
   if(window.__DEMO) return; /* 演示模式不写入本地存储 */
   if(LOAD_ERROR) return;    /* 读取失败时暂停写入，避免覆盖原始数据 */
   snapshotGoal(curDay);     /* 只给"今天"留目标快照；过去的日子不套今天的目标 */
-  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  var json;
+  try{ json=JSON.stringify(S); }catch(e){ WRITE_ERROR="数据无法序列化"; renderLoadErr(); return; }
+  try{
+    localStorage.setItem(KEY, json);
+    var back=localStorage.getItem(KEY);
+    if(back!==json){ WRITE_ERROR="浏览器没有真正保存这条记录（刷新后会丢）"; renderLoadErr(); toast("⚠️ 记录没保存成功，看顶部提示"); return; }
+    if(WRITE_ERROR){ WRITE_ERROR=null; renderLoadErr(); }
+    bakPush(json);                 /* 本机备份环 */
+    idbPut("state", json);         /* IndexedDB 镜像（第二道保险） */
+  }catch(e){
+    WRITE_ERROR="浏览器拒绝保存（可能处于无痕 / 隐私模式，或存储空间已满）";
+    renderLoadErr();
+    toast("⚠️ 记录没有保存到本机，请看顶部提示");
+  }
+}/* ================= 备份：导出 / 导入 / 合并 / 恢复 ================= */
+function exportObj(){ return {app:"my-health-record", version:1, exportedAt:new Date().toISOString(), state:S}; }
+function exportJSON(){ return JSON.stringify(exportObj(), null, 2); }
+
+function downloadBackup(){
+  try{
+    var json=exportJSON();
+    var blob=new Blob([json], {type:"application/json"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download="健康记录备份-"+todayBJ()+".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} }, 1500);
+    toast("已导出备份文件");
+  }catch(e){ toast("导出失败，请改用「复制备份到剪贴板」"); }
+}
+function copyBackup(){
+  var json=exportJSON();
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=json; ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length);
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){ ok=false; }
+      ta.remove(); return ok;
+    }catch(e){ return false; }
+  }
+  function done(){ toast("备份内容已复制到剪贴板，可以直接粘贴给我"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(json).then(done, function(){ if(fallback()) done(); else toast("复制失败，请改用「导出备份文件」"); });
+  } else { if(fallback()) done(); else toast("复制失败，请改用「导出备份文件」"); }
+}
+/* 合并：按 id 去重，同 id 取时间较新的一条；meals 按「日期+餐次」取较新；dayGoals 只补缺失 */
+function mergeState(a, b){
+  var rep={added:0, updated:0, skipped:0};
+  ["water","workouts","weights","life"].forEach(function(key){
+    var map={};
+    (a[key]||[]).forEach(function(r){ if(r&&r.id) map[r.id]=r; });
+    (b[key]||[]).forEach(function(r){
+      if(!r||!r.id) return;
+      var cur=map[r.id];
+      if(!cur){ map[r.id]=r; rep.added++; return; }
+      if((r.t||0)>(cur.t||0)){ map[r.id]=r; rep.updated++; } else rep.skipped++;
+    });
+    a[key]=Object.keys(map).map(function(k){ return map[k]; });
+    a[key].sort(function(x,y){ return (x.t||0)-(y.t||0); });
+  });
+  var meals=a.meals||{}, bmeals=b.meals||{};
+  Object.keys(bmeals).forEach(function(day){
+    if(!meals[day]){ meals[day]=bmeals[day]; rep.added++; return; }
+    Object.keys(bmeals[day]).forEach(function(slot){
+      var nb=bmeals[day][slot], cur=meals[day][slot];
+      if(!cur){ meals[day][slot]=nb; rep.added++; return; }
+      if((nb.savedAt||nb.t||0)>(cur.savedAt||cur.t||0)){ meals[day][slot]=nb; rep.updated++; } else rep.skipped++;
+    });
+  });
+  a.meals=meals;
+  var dg=a.dayGoals||{}, bdg=b.dayGoals||{};
+  Object.keys(bdg).forEach(function(d){ if(dg[d]===undefined){ dg[d]=bdg[d]; rep.added++; } else rep.skipped++; });
+  a.dayGoals=dg;
+  if(a.nickname==="健康记录员" && b.nickname && b.nickname!=="健康记录员"){ a.nickname=b.nickname; rep.updated++; }
+  if(b.goal && a.goal===DEFAULT_GOAL){ a.goal=b.goal; rep.updated++; }
+  if(b.lifeGoals && (!a.lifeGoals || (a.lifeGoals.read===30 && a.lifeGoals.write===300))){ a.lifeGoals=b.lifeGoals; rep.updated++; }
+  return {merged:a, added:rep.added, updated:rep.updated, skipped:rep.skipped};
+}
+function doImport(text, from){
+  var obj=null;
+  try{ obj=JSON.parse(text); }catch(e){ toast("导入失败：内容不是有效的备份 JSON"); return; }
+  var st=(obj && obj.state && typeof obj.state==="object")? obj.state : obj;
+  if(!st || typeof st!=="object"){ toast("导入失败：备份格式不认识"); return; }
+  st=normalizeState(st);
+  var r=mergeState(S, st);
+  S=r.merged;
+  save();
+  try{ migrate(); }catch(e){}
+  renderAll(); if(currentView()==="stats") renderStats(); renderBackup();
+  toast("导入完成（"+from+"）：新增 "+r.added+" 条，更新 "+r.updated+" 条，跳过 "+r.skipped+" 条");
+}
+function importFromFile(file){
+  var fr=new FileReader();
+  fr.onload=function(){ doImport(String(fr.result), "文件"); };
+  fr.onerror=function(){ toast("读取文件失败"); };
+  try{ fr.readAsText(file, "utf-8"); }catch(e){ toast("读取文件失败"); }
+}
+function importFromClipboard(){
+  var ta=prompt("把备份内容粘贴到这里（从聊天记录 / 备忘录复制的那一整段）：");
+  if(ta && ta.trim()) doImport(ta, "剪贴板");
+}
+function restoreBackupByIndex(idx){
+  var baks=bakList();
+  var b=baks[baks.length-1-idx];
+  if(!b) return;
+  var st=safeParseState(b.data);
+  if(!st){ toast("这份备份读不出来"); return; }
+  var r=mergeState(S, st);
+  S=r.merged;
+  save();
+  try{ migrate(); }catch(e){}
+  renderAll(); if(currentView()==="stats") renderStats(); renderBackup();
+  toast("已合并该备份：新增 "+r.added+" 条，更新 "+r.updated+" 条");
+}
+
+/* ================= 备份区渲染 ================= */
+function renderBackup(){
+  var note=document.getElementById("bakNote");
+  var list=document.getElementById("bakList");
+  if(note){
+    if(WRITE_ERROR){
+      note.innerHTML='<div class="bak-warn">⚠️ '+esc(WRITE_ERROR)+'。<b>现在的记录只显示在屏幕上，关掉页面就会没</b>。请改用「导出备份文件」或「复制备份到剪贴板」把记录存下来。</div>';
+    } else if(RECOVERED){
+      note.innerHTML='<div class="bak-ok">✓ '+esc(RECOVERED)+'。</div>';
+    } else if(!stateHasData(S)){
+      note.innerHTML='<div class="bak-warn">本机还没有任何记录。如果之前记过，请依次检查：<br/>'
+        +'① 是否用了<b>无痕 / 隐私模式</b>（那种模式关掉页面数据就没了）<br/>'
+        +'② 是否换了地址：局域网 <code>http://192.168.1.4:3140</code> 和线上 <code>https://zwzn11.github.io/my-health-record/</code> 是<b>两份互不相通的数据</b><br/>'
+        +'③ 浏览器是否自动清理了站点数据（设置 → 隐私 → 关掉「自动清理」/「无痕模式」）<br/>'
+        +'④ 旧地址还有数据的话，打开旧地址用「导出备份文件」导出来，再在这里导入。</div>';
+    } else {
+      note.innerHTML='<div class="bak-ok">✓ 本机有记录（'+countRecords(S)+' 条）。数据存在这台设备的浏览器里，换设备或清理数据都会丢 —— 建议经常导出备份。</div>';
+    }
+  }
+  if(!list) return;
+  var baks=bakList();
+  if(!baks.length){ list.innerHTML='<div class="bak-sub">本机备份环：暂无（每保存一次记录会自动留一份快照，最多 '+MAX_BAK+' 份）</div>'; return; }
+  var out='<div class="bak-sub">本机备份环（每保存一次自动留一份，共 '+baks.length+' 份，可点「恢复」合并回来）：</div>';
+  baks.slice().reverse().forEach(function(b,i){
+    var st=safeParseState(b.data);
+    out+='<div class="bak-item"><span>'+esc(new Date(b.t).toLocaleString("zh-CN"))+' · '+countRecords(st)+' 条</span>'
+      +'<button type="button" data-bak="'+i+'">恢复</button></div>';
+  });
+  list.innerHTML=out;
+}
+function bindBackup(){
+  var f=document.getElementById("bakFile");
+  var ex=document.getElementById("bakExport"), cp=document.getElementById("bakCopy");
+  var im=document.getElementById("bakImportFile"), it=document.getElementById("bakImportText");
+  if(ex) ex.addEventListener("click", downloadBackup);
+  if(cp) cp.addEventListener("click", copyBackup);
+  if(im && f) im.addEventListener("click", function(){ f.click(); });
+  if(it) it.addEventListener("click", importFromClipboard);
+  if(f) f.addEventListener("change", function(){ if(f.files && f.files[0]) importFromFile(f.files[0]); f.value=""; });
+  var list=document.getElementById("bakList");
+  if(list) list.addEventListener("click", function(e){
+    var t=e.target && e.target.closest ? e.target.closest("button[data-bak]") : null;
+    if(!t) return;
+    restoreBackupByIndex(parseInt(t.getAttribute("data-bak"),10));
+  });
 }
 function uid(){ return Date.now()+"-"+Math.random().toString(36).slice(2,7); }
 function pad(n){ return n<10?"0"+n:""+n; }
@@ -2235,13 +2553,24 @@ function onAppVisible(){
 /* ================= 读取失败：提示重试，不当成"没有记录" ================= */
 function renderLoadErr(){
   var bar=document.getElementById("loadErrBar"); if(!bar) return;
-  if(!LOAD_ERROR){ bar.style.display="none"; bar.innerHTML=""; return; }
+  if(!LOAD_ERROR && !WRITE_ERROR && !RECOVERED){ bar.style.display="none"; bar.innerHTML=""; return; }
   bar.style.display="block";
-  bar.innerHTML='读取本机数据失败：'+esc(LOAD_ERROR)+'。为避免覆盖原始数据，已暂停保存。<button id="loadRetry" type="button">重新读取</button>';
+  var h="";
+  if(LOAD_ERROR){
+    h+='读取本机数据失败：'+esc(LOAD_ERROR)+'。为避免覆盖原始数据，已暂停保存。<button id="loadRetry" type="button">重新读取</button>';
+  }
+  if(WRITE_ERROR){
+    if(h) h+="<br/>";
+    h+='⚠️ '+esc(WRITE_ERROR)+'：<b>记录只显示在屏幕上，关掉页面就会丢失</b>。请到「备份与恢复」导出备份，或换个浏览器 / 关掉无痕模式。';
+  }
+  if(RECOVERED && !LOAD_ERROR){
+    h+='✓ '+esc(RECOVERED)+'。';
+  }
+  bar.innerHTML=h;
   var b=document.getElementById("loadRetry");
   if(b) b.addEventListener("click", retryLoad);
-}
-function retryLoad(){
+  renderBackup();   /* 写入状态变了，备份区提示也要跟着变 */
+}function retryLoad(){
   var r=readState();
   if(r.err){
     LOAD_ERROR=r.err;
@@ -2260,10 +2589,11 @@ function renderAll(){
   renderHead(); renderLife(); renderWater(); renderTabs(); renderExercise();
   renderMeals(); renderMealFoods(); renderMealRecords(); renderNutri(); renderWeight(); renderTips();
   renderHist(); renderHistDetail(); renderDayChips();
+  renderBackup();
 }
 
 /* 对外暴露（便于调试与预览） */
-window.HealthCard={buildCard:buildCard,state:function(){return S;},stats:{window:statsWindow,ofDay:statsOfDay,render:renderStats,goalOfDay:goalOfDay}};
+window.HealthCard={buildCard:buildCard,state:function(){return S;},bak:{exportJSON:exportJSON,mergeState:mergeState,doImport:doImport,bakList:bakList,renderBackup:renderBackup,restoreBackupByIndex:restoreBackupByIndex,countRecords:countRecords},stats:{window:statsWindow,ofDay:statsOfDay,render:renderStats,goalOfDay:goalOfDay}};
 
 /* 预览模式：?card=1 直接展示记录卡大图；?modal=1 打开记录卡弹窗 */
 if(/[?&]card=1/.test(location.search)){
@@ -2283,16 +2613,21 @@ if(/[?&]card=1/.test(location.search)){
 
 /* 清空本机记录（会删除全部本地数据，需确认） */
 document.getElementById("clearAll").addEventListener("click", function(){
-  if(!confirm("确定清空本机保存的全部记录吗？\n（昵称会恢复为「健康记录员」，且无法恢复）")) return;
+  if(!confirm("确定清空本机保存的全部记录吗？\n（昵称会恢复为「健康记录员」，本机备份也会一起删除，无法恢复）")) return;
   try{ localStorage.removeItem(KEY); }catch(e){}
+  try{ localStorage.removeItem(BAK_KEY); }catch(e){}
+  idbPut("state", "");
   location.reload();
 });
 
 /* 首次渲染 */
 var dbInp=document.getElementById("dbDate"); dbInp.value=curDay; dbInp.max=todayBJ();
 var hInp=document.getElementById("histDate"); hInp.value=viewDay; hInp.max=todayBJ();
+probeStorage();
 renderLoadErr();
 renderAll();
+bindBackup();
+restoreFromIDB();
 applyView();
 if(/[?&]modal=1/.test(location.search)) document.getElementById("openCard").click();
 })();
