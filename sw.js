@@ -8,7 +8,7 @@
  * 每次改动页面内容并重新发布时，把 BUILD 改成新的值（例如 2026-12-15-pwa2），
  * 浏览器会发现 sw.js 变化 → 弹出「有新版本，点击刷新」。
  */
-const BUILD = '2026-12-15-pwa2';
+const BUILD = '2026-12-18-storage2';
 const CACHE = 'health-record-' + BUILD;
 const FLAG = './__update_flag';
 const ASSETS = [
